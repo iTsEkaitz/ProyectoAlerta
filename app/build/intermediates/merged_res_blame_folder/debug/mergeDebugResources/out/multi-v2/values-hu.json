@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-50:/values-hu/values-hu.xml",
+            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-49:/values-hu/values-hu.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\151300ac062d1bc7091d1e79f697ed8c\\transformed\\foundation\\res\\values-hu\\values-hu.xml",
@@ -72,6 +72,23 @@
                     }
                 },
                 {
+                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\69c132f8b6279111092649c01ba5ab4c\\transformed\\play-services-basement-18.4.0\\res\\values-hu\\values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "172",
+                        "endOffsets": "367"
+                    },
+                    "to": {
+                        "startLines": "23",
+                        "startColumns": "4",
+                        "startOffsets": "2545",
+                        "endColumns": "176",
+                        "endOffsets": "2717"
+                    }
+                },
+                {
                     "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\c99f3ccc7b8e7ad4a214698397df6c09\\transformed\\browser-1.4.0\\res\\values-hu\\values-hu.xml",
                     "from": {
                         "startLines": "2,3,4,5",
@@ -103,23 +120,6 @@
                         "startOffsets": "1465,1576,1760,1898,2007,2175,2313,2435,2722,2892,3000,3185,3322,3494,3666,3737,3805",
                         "endColumns": "110,183,137,108,167,137,121,109,169,107,184,136,171,171,70,67,87",
                         "endOffsets": "1571,1755,1893,2002,2170,2308,2430,2540,2887,2995,3180,3317,3489,3661,3732,3800,3888"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\155cf8a9fcfa338475999bfd5a2c1aec\\transformed\\play-services-basement-18.3.0\\res\\values-hu\\values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "172",
-                        "endOffsets": "367"
-                    },
-                    "to": {
-                        "startLines": "23",
-                        "startColumns": "4",
-                        "startOffsets": "2545",
-                        "endColumns": "176",
-                        "endOffsets": "2717"
                     }
                 },
                 {

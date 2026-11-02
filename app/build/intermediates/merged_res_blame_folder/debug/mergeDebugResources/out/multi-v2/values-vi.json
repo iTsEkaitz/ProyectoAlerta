@@ -1,8 +1,25 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-50:/values-vi/values-vi.xml",
+            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-49:/values-vi/values-vi.xml",
             "map": [
+                {
+                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\69c132f8b6279111092649c01ba5ab4c\\transformed\\play-services-basement-18.4.0\\res\\values-vi\\values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "123",
+                        "endOffsets": "318"
+                    },
+                    "to": {
+                        "startLines": "23",
+                        "startColumns": "4",
+                        "startOffsets": "2473",
+                        "endColumns": "127",
+                        "endOffsets": "2596"
+                    }
+                },
                 {
                     "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\20188183271ce6f5f13e1d6357ee3091\\transformed\\material3\\res\\values-vi\\values-vi.xml",
                     "from": {
@@ -18,23 +35,6 @@
                         "startOffsets": "4614,4733,4848,4955,5072,5173,5268,5380,5517,5637,5778,5862,5965,6054,6150,6269,6392,6500,6627,6750,6877,7036,7163,7286,7406,7525,7615,7715,7833,7966,8061,8167,8274,8397,8527,8635,8731,8810,8907,9003,9114,9224,9332,9421,9505,9596,9703,9803,9883,9985,10068,10167,10265,10360,10459,10545,10646,10744,10846,10962,11042,11182,11314,11423,11527,11641",
                         "endColumns": "118,114,106,116,100,94,111,136,119,140,83,102,88,95,118,122,107,126,122,126,158,126,122,119,118,89,99,117,132,94,105,106,122,129,107,95,78,96,95,110,109,107,88,83,90,106,99,79,101,82,98,97,94,98,85,100,97,101,115,79,139,131,108,103,113,108",
                         "endOffsets": "4728,4843,4950,5067,5168,5263,5375,5512,5632,5773,5857,5960,6049,6145,6264,6387,6495,6622,6745,6872,7031,7158,7281,7401,7520,7610,7710,7828,7961,8056,8162,8269,8392,8522,8630,8726,8805,8902,8998,9109,9219,9327,9416,9500,9591,9698,9798,9878,9980,10063,10162,10260,10355,10454,10540,10641,10739,10841,10957,11037,11177,11309,11418,11522,11636,11745"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\155cf8a9fcfa338475999bfd5a2c1aec\\transformed\\play-services-basement-18.3.0\\res\\values-vi\\values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "123",
-                        "endOffsets": "318"
-                    },
-                    "to": {
-                        "startLines": "23",
-                        "startColumns": "4",
-                        "startOffsets": "2473",
-                        "endColumns": "127",
-                        "endOffsets": "2596"
                     }
                 },
                 {

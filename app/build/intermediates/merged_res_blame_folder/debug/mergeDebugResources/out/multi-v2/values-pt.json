@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-50:/values-pt/values-pt.xml",
+            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-49:/values-pt/values-pt.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\e273a5fb84b0faceb4077b84e3c311cc\\transformed\\credentials-1.2.0-rc01\\res\\values-pt\\values-pt.xml",

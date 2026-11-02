@@ -1,8 +1,25 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-50:/values-bn/values-bn.xml",
+            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-49:/values-bn/values-bn.xml",
             "map": [
+                {
+                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\69c132f8b6279111092649c01ba5ab4c\\transformed\\play-services-basement-18.4.0\\res\\values-bn\\values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "147",
+                        "endOffsets": "342"
+                    },
+                    "to": {
+                        "startLines": "23",
+                        "startColumns": "4",
+                        "startOffsets": "2425",
+                        "endColumns": "151",
+                        "endOffsets": "2572"
+                    }
+                },
                 {
                     "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\31d0ebd0814fabc627317f1e2c8f397d\\transformed\\core-1.16.0\\res\\values-bn\\values-bn.xml",
                     "from": {
@@ -52,23 +69,6 @@
                         "startOffsets": "331,13013,13098",
                         "endColumns": "106,84,84",
                         "endOffsets": "433,13093,13178"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\155cf8a9fcfa338475999bfd5a2c1aec\\transformed\\play-services-basement-18.3.0\\res\\values-bn\\values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "147",
-                        "endOffsets": "342"
-                    },
-                    "to": {
-                        "startLines": "23",
-                        "startColumns": "4",
-                        "startOffsets": "2425",
-                        "endColumns": "151",
-                        "endOffsets": "2572"
                     }
                 },
                 {

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-50:/values-fr/values-fr.xml",
+            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-49:/values-fr/values-fr.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\e273a5fb84b0faceb4077b84e3c311cc\\transformed\\credentials-1.2.0-rc01\\res\\values-fr\\values-fr.xml",
@@ -35,6 +35,23 @@
                         "startOffsets": "3876,4270,4372,4491",
                         "endColumns": "106,101,118,104",
                         "endOffsets": "3978,4367,4486,4591"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\69c132f8b6279111092649c01ba5ab4c\\transformed\\play-services-basement-18.4.0\\res\\values-fr\\values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "160",
+                        "endOffsets": "355"
+                    },
+                    "to": {
+                        "startLines": "23",
+                        "startColumns": "4",
+                        "startOffsets": "2537",
+                        "endColumns": "164",
+                        "endOffsets": "2697"
                     }
                 },
                 {
@@ -103,23 +120,6 @@
                         "startOffsets": "560,658,760,859,961,1065,1169,13047",
                         "endColumns": "97,101,98,101,103,103,117,100",
                         "endOffsets": "653,755,854,956,1060,1164,1282,13143"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\155cf8a9fcfa338475999bfd5a2c1aec\\transformed\\play-services-basement-18.3.0\\res\\values-fr\\values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "160",
-                        "endOffsets": "355"
-                    },
-                    "to": {
-                        "startLines": "23",
-                        "startColumns": "4",
-                        "startOffsets": "2537",
-                        "endColumns": "164",
-                        "endOffsets": "2697"
                     }
                 },
                 {
