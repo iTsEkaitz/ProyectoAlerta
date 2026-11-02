@@ -16,32 +16,58 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.sp
-import com.example.proyectoalerta.ui.screens.AlertScreen
-import com.example.proyectoalerta.ui.screens.ConfigScreen
-import com.example.proyectoalerta.ui.screens.CreateGroupScreen
-import com.example.proyectoalerta.ui.screens.GroupScreen
-import com.example.proyectoalerta.ui.screens.HistoryScreen
-import com.example.proyectoalerta.ui.screens.HomeScreen
-import com.example.proyectoalerta.ui.screens.LoginScreen
-import com.example.proyectoalerta.ui.screens.RecoverScreen
-import com.example.proyectoalerta.ui.screens.RegisterScreen
+import com.example.proyectoalerta.ui.screens.*
 import com.example.proyectoalerta.ui.theme.BgLight
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
+import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
 
 enum class Screen { Login, Register, Recover, Home, Alert, History, Group, Config, Create }
 
 @Composable
-fun AppNavigation() {
-    var currentScreen by remember { mutableStateOf(Screen.Login) }
+fun AppNavigation(
+    initialScreen: Screen = Screen.Login,
+    incomingAlertId: String? = null,
+    incomingAlertEmisor: String? = null,
+    incomingAlertHora: String? = null,
+    alertViewModel: AlertViewModel = remember { AlertViewModel() },
+) {
+    var currentScreen by remember { mutableStateOf(initialScreen) }
+    var previousScreen by remember { mutableStateOf(Screen.Home) }
+
+    var activeAlertaId by remember { mutableStateOf(incomingAlertId ?: "") }
+    var activeEmisor by remember { mutableStateOf(incomingAlertEmisor ?: "Carlos Rivera") }
+    var activeHora by remember { mutableStateOf(incomingAlertHora ?: "") }
+
+    // Si se activa externamente mediante Intent (Notificación FCM)
+    LaunchedEffect(initialScreen, incomingAlertId, incomingAlertEmisor, incomingAlertHora) {
+        if (initialScreen == Screen.Alert) {
+            currentScreen = Screen.Alert
+            incomingAlertId?.let { activeAlertaId = it }
+            incomingAlertEmisor?.let { activeEmisor = it }
+            incomingAlertHora?.let { activeHora = it }
+        }
+    }
+
+    // Listener en tiempo real (Foreground) para interacción entre dispositivos
+    DisposableEffect(Unit) {
+        val listener = alertViewModel.listenForIncomingAlerts { id, emisor, hora ->
+            if (currentScreen != Screen.Alert) {
+                previousScreen = currentScreen
+            }
+            activeAlertaId = id
+            activeEmisor = emisor
+            activeHora = hora
+            currentScreen = Screen.Alert
+        }
+        onDispose {
+            listener?.remove()
+        }
+    }
 
     Scaffold(
         bottomBar = {
@@ -51,7 +77,12 @@ fun AppNavigation() {
             }
         }
     ) { paddingValues ->
-        Box(modifier = Modifier.padding(paddingValues).fillMaxSize().background(BgLight)) {
+        Box(
+            modifier = Modifier
+                .padding(paddingValues)
+                .fillMaxSize()
+                .background(BgLight)
+        ) {
             when (currentScreen) {
                 Screen.Login -> LoginScreen(
                     onLoginSuccess = { currentScreen = Screen.Home },
@@ -60,11 +91,19 @@ fun AppNavigation() {
                 )
                 Screen.Register -> RegisterScreen(
                     onBack = { currentScreen = Screen.Login },
-                    onSave = { currentScreen = Screen.Create }
+                    onSave = { currentScreen = Screen.Login }
                 )
                 Screen.Recover -> RecoverScreen(onBack = { currentScreen = Screen.Login })
-                Screen.Home -> HomeScreen(onAlertTriggered = { currentScreen = Screen.Alert })
-                Screen.Alert -> AlertScreen(onConfirm = { currentScreen = Screen.Home })
+                Screen.Home -> HomeScreen()
+                Screen.Alert -> AlertScreen(
+                    alertaId = activeAlertaId,
+                    emisorNombre = activeEmisor,
+                    hora = activeHora,
+                    onClose = {
+                        // El receptor cierra la pantalla de alerta y regresa a su pantalla anterior
+                        currentScreen = if (previousScreen != Screen.Alert) previousScreen else Screen.Home
+                    }
+                )
                 Screen.History -> HistoryScreen()
                 Screen.Group -> GroupScreen(onCreateGroupClick = { currentScreen = Screen.Create })
                 Screen.Config -> ConfigScreen()

@@ -6,6 +6,14 @@
         <entry key="Firebase Crashlytics">
           <value>
             <InsightsFilterSettings>
+              <option name="connection">
+                <ConnectionSetting>
+                  <option name="appId" value="com.example.proyectoalerta" />
+                  <option name="mobileSdkAppId" value="1:353024739816:android:0e7d641acbe70947a8bc5d" />
+                  <option name="projectId" value="proyectoalerta-80005" />
+                  <option name="projectNumber" value="353024739816" />
+                </ConnectionSetting>
+              </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
               <option name="timeIntervalDays" value="THIRTY_DAYS" />
               <option name="visibilityType" value="ALL" />
