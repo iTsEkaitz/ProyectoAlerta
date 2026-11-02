@@ -5,6 +5,8 @@ import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
+import com.google.firebase.auth.FirebaseAuthWeakPasswordException
 
 /**
  * ViewModel encargado de la autenticación con Firebase.
@@ -42,12 +44,95 @@ class AuthViewModel(
                 if (task.isSuccessful) {
                     onSuccess()
                 } else {
-                    val exception = task.exception
-                    val errorMessage = when (exception) {
+                    val errorMessage = when (task.exception) {
                         is FirebaseAuthInvalidUserException -> "Usuario no encontrado"
                         is FirebaseAuthInvalidCredentialsException -> "Credenciales inválidas. Verifica tu correo y contraseña"
                         is FirebaseNetworkException -> "Error de conexión. Verifica tu acceso a internet"
-                        else -> exception?.localizedMessage ?: "Error al iniciar sesión"
+                        else -> task.exception?.localizedMessage ?: "Error al iniciar sesión"
+                    }
+                    onError(errorMessage)
+                }
+            }
+    }
+
+    fun register(
+        email: String,
+        password: String,
+        confirmPassword: String,
+        fullName: String,
+        username: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        val trimmedEmail = email.trim()
+        val trimmedFullName = fullName.trim()
+        val trimmedUsername = username.trim()
+
+        if (trimmedFullName.isEmpty() || trimmedEmail.isEmpty() || trimmedUsername.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+            onError("Por favor, completa todos los campos")
+            return
+        }
+
+        if (password != confirmPassword) {
+            onError("Las contraseñas no coinciden")
+            return
+        }
+
+        if (password.length < 8) {
+            onError("La contraseña debe tener al menos 8 caracteres")
+            return
+        }
+
+        val auth = firebaseAuth ?: runCatching { FirebaseAuth.getInstance() }.getOrNull()
+        if (auth == null) {
+            onError("Firebase no está inicializado. Verifica el archivo google-services.json.")
+            return
+        }
+
+        auth.createUserWithEmailAndPassword(trimmedEmail, password)
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    onSuccess()
+                } else {
+                    val errorMessage = when (task.exception) {
+                        is FirebaseAuthUserCollisionException -> "El correo ya está registrado"
+                        is FirebaseAuthWeakPasswordException -> "La contraseña es muy débil"
+                        is FirebaseAuthInvalidCredentialsException -> "El formato del correo electrónico no es válido"
+                        is FirebaseNetworkException -> "Error de conexión. Verifica tu acceso a internet"
+                        else -> task.exception?.localizedMessage ?: "Error al registrar la cuenta"
+                    }
+                    onError(errorMessage)
+                }
+            }
+    }
+
+    fun sendPasswordReset(
+        email: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        val trimmedEmail = email.trim()
+        if (trimmedEmail.isEmpty()) {
+            onError("Por favor, ingresa tu correo electrónico")
+            return
+        }
+
+        val auth = firebaseAuth ?: runCatching { FirebaseAuth.getInstance() }.getOrNull()
+        if (auth == null) {
+            onError("Firebase no está inicializado. Verifica el archivo google-services.json.")
+            return
+        }
+
+        auth.sendPasswordResetEmail(trimmedEmail)
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    onSuccess()
+                } else {
+                    val errorMessage = when (task.exception) {
+                        is FirebaseAuthInvalidUserException -> "No hay cuenta con ese correo"
+                        is FirebaseAuthInvalidCredentialsException -> "El formato del correo electrónico no es válido"
+                        is FirebaseNetworkException -> "Error de conexión. Verifica tu acceso a internet"
+                        else -> task.exception?.localizedMessage ?: "Error al enviar el correo de recuperación"
                     }
                     onError(errorMessage)
                 }

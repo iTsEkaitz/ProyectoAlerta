@@ -60,7 +60,7 @@ fun AppNavigation() {
                 )
                 Screen.Register -> RegisterScreen(
                     onBack = { currentScreen = Screen.Login },
-                    onSave = { currentScreen = Screen.Create }
+                    onSave = { currentScreen = Screen.Login }
                 )
                 Screen.Recover -> RecoverScreen(onBack = { currentScreen = Screen.Login })
                 Screen.Home -> HomeScreen(onAlertTriggered = { currentScreen = Screen.Alert })
