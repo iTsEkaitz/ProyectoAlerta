@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentChange
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import java.text.SimpleDateFormat
@@ -47,6 +48,7 @@ class AlertViewModel(
             "timestamp" to Timestamp.now(),
             "estado" to "pendiente",
             "grupoId" to grupoId,
+            "confirmaciones" to emptyList<Map<String, Any>>(),
         )
 
         db.collection("alertas")
@@ -61,7 +63,8 @@ class AlertViewModel(
 
     /**
      * Confirma la recepción de una alerta actualizando el documento en Firestore.
-     * Registra estado: "confirmada", confirmadoPor: uid del receptor y horaConfirmacion.
+     * Cambia el estado a "confirmada" y agrega el UID del receptor y la hora de confirmación
+     * tanto en campos dedicados como en el array de confirmaciones.
      */
     fun confirmAlert(
         alertaId: String,
@@ -74,12 +77,22 @@ class AlertViewModel(
             return
         }
 
-        val currentUid = auth?.currentUser?.uid ?: "uid_receptor_default"
+        val currentUser = auth?.currentUser ?: runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull()
+        val currentUid = currentUser?.uid ?: "uid_receptor_default"
+        val receptorNombre = currentUser?.displayName?.takeIf { it.isNotBlank() } ?: "Receptor familiar"
+        val now = Timestamp.now()
+
+        val confirmacionItem = mapOf(
+            "receptorUid" to currentUid,
+            "receptorNombre" to receptorNombre,
+            "horaConfirmacion" to now,
+        )
 
         val updateData = hashMapOf<String, Any>(
             "estado" to "confirmada",
             "confirmadoPor" to currentUid,
-            "horaConfirmacion" to Timestamp.now(),
+            "horaConfirmacion" to now,
+            "confirmaciones" to FieldValue.arrayUnion(confirmacionItem),
         )
 
         if (alertaId.isBlank()) {

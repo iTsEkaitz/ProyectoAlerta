@@ -3,7 +3,9 @@ package com.example.proyectoalerta.ui.screens
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material3.*
@@ -35,6 +37,7 @@ fun RecoverScreen(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val scrollState = rememberScrollState()
 
     if (showSuccessDialog) {
         AlertDialog(
@@ -74,8 +77,10 @@ fun RecoverScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .padding(24.dp)
                 .fillMaxSize()
+                .verticalScroll(scrollState)
+                .imePadding()
+                .padding(24.dp)
         ) {
             Header("Recuperar clave", onBack = onBack)
             Text("Vuelve a estar\nconectado", fontSize = 28.sp, fontWeight = FontWeight.Bold, lineHeight = 32.sp)
@@ -112,7 +117,10 @@ fun RecoverScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = PanicRed),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = PanicRed,
+                    contentColor = Color.White,
+                ),
                 shape = RoundedCornerShape(50),
             ) {
                 if (isLoading) {
@@ -122,7 +130,7 @@ fun RecoverScreen(
                         strokeWidth = 2.dp,
                     )
                 } else {
-                    Text("Enviar", fontWeight = FontWeight.Bold)
+                    Text("Enviar", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 16.sp)
                 }
             }
 
@@ -138,6 +146,8 @@ fun RecoverScreen(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text("Clave temporal válida por 24h", color = TextGray, fontSize = 12.sp)
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
         }
 
         SnackbarHost(

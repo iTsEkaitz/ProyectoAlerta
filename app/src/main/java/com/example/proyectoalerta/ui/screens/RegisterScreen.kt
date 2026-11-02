@@ -3,7 +3,9 @@ package com.example.proyectoalerta.ui.screens
 import android.util.Patterns
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -44,6 +46,7 @@ fun RegisterScreen(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val scrollState = rememberScrollState()
 
     fun validateInputs(): Boolean {
         var isValid = true
@@ -103,8 +106,10 @@ fun RegisterScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .padding(24.dp)
                 .fillMaxSize()
+                .verticalScroll(scrollState)
+                .imePadding()
+                .padding(24.dp)
         ) {
             Header("Registrarse", onBack = onBack)
             Text("Crea tu cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold)
@@ -166,9 +171,9 @@ fun RegisterScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
             Column {
-                val hasMinLength = password.length >= 8 && password.any { it.isUpperCase() }
+                val hasMinLength = (password.length >= 8) && password.any { it.isUpperCase() }
                 val hasNumberAndSymbol = password.any { it.isDigit() } && password.any { !it.isLetterOrDigit() }
-                val passwordsMatch = password.isNotEmpty() && password == confirmPassword
+                val passwordsMatch = password.isNotEmpty() && (password == confirmPassword)
 
                 Text(
                     "✓ Min. 8 caracteres y una mayúscula",
@@ -226,7 +231,10 @@ fun RegisterScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = PanicRed),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = PanicRed,
+                    contentColor = Color.White,
+                ),
                 shape = RoundedCornerShape(50),
             ) {
                 if (isLoading) {
@@ -236,9 +244,17 @@ fun RegisterScreen(
                         strokeWidth = 2.dp,
                     )
                 } else {
-                    Text("Guardar", fontWeight = FontWeight.Bold)
+                    Text(
+                        text = "Guardar",
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        fontSize = 16.sp,
+                    )
                 }
             }
+
+            // Espaciador inferior para asegurar buen margen con scroll y teclado visible
+            Spacer(modifier = Modifier.height(24.dp))
         }
 
         SnackbarHost(

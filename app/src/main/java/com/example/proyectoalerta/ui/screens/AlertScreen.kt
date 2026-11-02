@@ -4,8 +4,10 @@ import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
@@ -37,6 +39,7 @@ fun AlertScreen(
     var isConfirming by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
+    val scrollState = rememberScrollState()
 
     // Iniciar o reiniciar contador de 15 segundos al recibir la alerta
     LaunchedEffect(alertaId, emisorNombre) {
@@ -45,7 +48,7 @@ fun AlertScreen(
     }
 
     LaunchedEffect(seconds, confirmed) {
-        if (seconds > 0 && !confirmed) {
+        if ((seconds > 0) && !confirmed) {
             delay(1.seconds)
             seconds--
         }
@@ -55,6 +58,7 @@ fun AlertScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(PanicRed)
+            .verticalScroll(scrollState)
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -69,7 +73,13 @@ fun AlertScreen(
         }
         Spacer(modifier = Modifier.height(8.dp))
         Text("Quién presionó", color = Color.White.copy(alpha = 0.7f), fontSize = 14.sp)
-        Text(emisorNombre, color = Color.White, fontSize = 36.sp, fontWeight = FontWeight.Bold)
+        Text(
+            text = emisorNombre.ifBlank { "Un familiar" },
+            color = Color.White,
+            fontSize = 36.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+        )
         Spacer(modifier = Modifier.height(28.dp))
 
         Box(
@@ -86,9 +96,20 @@ fun AlertScreen(
         }
 
         Spacer(modifier = Modifier.height(28.dp))
-        Text(if (confirmed) "Recepción confirmada" else "Hazle saber que estás aquí", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        Text("Confirma la recepción y contacta a $emisorNombre.", color = Color.White.copy(alpha = 0.8f), fontSize = 14.sp, textAlign = TextAlign.Center)
-        Spacer(modifier = Modifier.weight(1f))
+        Text(
+            text = if (confirmed) "Recepción confirmada" else "Hazle saber que estás aquí",
+            color = Color.White,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            text = if (confirmed) "Has confirmado la recepción de la alerta de $emisorNombre." else "Confirma la recepción y contacta a $emisorNombre.",
+            color = Color.White.copy(alpha = 0.8f),
+            fontSize = 14.sp,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(modifier = Modifier.height(32.dp))
 
         Button(
             onClick = {
@@ -110,7 +131,12 @@ fun AlertScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = PanicRed),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color.White,
+                contentColor = PanicRed,
+                disabledContainerColor = Color.White.copy(alpha = 0.7f),
+                disabledContentColor = PanicRed,
+            ),
             shape = RoundedCornerShape(50),
         ) {
             if (isConfirming) {
@@ -120,15 +146,19 @@ fun AlertScreen(
                     strokeWidth = 2.dp,
                 )
             } else {
-                Text(if (confirmed) "✓ Confirmado" else "Confirmar recepción", fontWeight = FontWeight.Bold)
+                Text(
+                    text = if (confirmed) "✓ Confirmado" else "Confirmar recepción",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp,
+                )
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        // Cierra la pantalla de alerta sin forzar navegación al Home del emisor
+        // Botón "Volver al inicio" para cerrar la alerta y regresar a Home
         TextButton(onClick = onClose) {
-            Text("Cerrar alerta", color = Color.White, fontSize = 14.sp)
+            Text("Volver al inicio", color = Color.White, fontSize = 15.sp)
         }
     }
 }
