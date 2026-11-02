@@ -10,21 +10,25 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.proyectoalerta.ui.screens.*
 import com.example.proyectoalerta.ui.theme.BgLight
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
 import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
+import com.google.firebase.auth.FirebaseAuth
 
 enum class Screen { Login, Register, Recover, Home, Alert, History, Group, Config, Create }
 
@@ -43,13 +47,20 @@ fun AppNavigation(
     var activeEmisor by remember { mutableStateOf(incomingAlertEmisor ?: "Carlos Rivera") }
     var activeHora by remember { mutableStateOf(incomingAlertHora ?: "") }
 
+    var showLogoutDialog by remember { mutableStateOf(false) }
+
+    // Actualizar pantalla cuando cambia la pantalla inicial recibida por Intent o estado de autenticación
+    LaunchedEffect(initialScreen) {
+        currentScreen = initialScreen
+    }
+
     // Si se activa externamente mediante Intent (Notificación FCM)
-    LaunchedEffect(initialScreen, incomingAlertId, incomingAlertEmisor, incomingAlertHora) {
-        if (initialScreen == Screen.Alert) {
+    LaunchedEffect(incomingAlertId, incomingAlertEmisor, incomingAlertHora) {
+        if (incomingAlertId != null) {
             currentScreen = Screen.Alert
-            incomingAlertId?.let { activeAlertaId = it }
-            incomingAlertEmisor?.let { activeEmisor = it }
-            incomingAlertHora?.let { activeHora = it }
+            activeAlertaId = incomingAlertId
+            activeEmisor = incomingAlertEmisor ?: "Carlos Rivera"
+            activeHora = incomingAlertHora ?: ""
         }
     }
 
@@ -73,7 +84,11 @@ fun AppNavigation(
         bottomBar = {
             // Mostrar menú solo en pantallas principales
             if (currentScreen in listOf(Screen.Home, Screen.History, Screen.Group, Screen.Config)) {
-                BottomNavBar(currentScreen) { currentScreen = it }
+                BottomNavBar(
+                    currentScreen = currentScreen,
+                    onNavigate = { currentScreen = it },
+                    onLogoutClick = { showLogoutDialog = true }
+                )
             }
         }
     ) { paddingValues ->
@@ -111,11 +126,42 @@ fun AppNavigation(
             }
         }
     }
+
+    // Diálogo de confirmación de cierre de sesión
+    if (showLogoutDialog) {
+        AlertDialog(
+            onDismissRequest = { showLogoutDialog = false },
+            title = { Text("Cerrar sesión", fontWeight = FontWeight.Bold) },
+            text = { Text("¿Estás seguro que deseas salir de tu cuenta?") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showLogoutDialog = false
+                        runCatching { FirebaseAuth.getInstance().signOut() }
+                        currentScreen = Screen.Login
+                    }
+                ) {
+                    Text("Confirmar", color = PanicRed, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showLogoutDialog = false }
+                ) {
+                    Text("Cancelar", color = TextGray)
+                }
+            }
+        )
+    }
 }
 
-// ---- BARRA DE NAVEGACIÓN INFERIOR (Agregado botón Salir) ----
+// ---- BARRA DE NAVEGACIÓN INFERIOR ----
 @Composable
-fun BottomNavBar(currentScreen: Screen, onNavigate: (Screen) -> Unit) {
+fun BottomNavBar(
+    currentScreen: Screen,
+    onNavigate: (Screen) -> Unit,
+    onLogoutClick: () -> Unit
+) {
     NavigationBar(containerColor = Color(0xFFF1EAE6)) {
         NavigationBarItem(
             icon = { Icon(Icons.Default.Home, contentDescription = "Inicio") },
@@ -145,12 +191,12 @@ fun BottomNavBar(currentScreen: Screen, onNavigate: (Screen) -> Unit) {
             onClick = { onNavigate(Screen.Config) },
             colors = NavigationBarItemDefaults.colors(selectedIconColor = PanicRed, selectedTextColor = PanicRed)
         )
-        // NUEVO BOTÓN PARA CERRAR SESIÓN
+        // BOTÓN PARA CERRAR SESIÓN
         NavigationBarItem(
             icon = { Icon(Icons.Default.ExitToApp, contentDescription = "Salir") },
             label = { Text("Salir", fontSize = 10.sp) },
             selected = false,
-            onClick = { onNavigate(Screen.Login) },
+            onClick = { onLogoutClick() },
             colors = NavigationBarItemDefaults.colors(
                 unselectedIconColor = TextGray,
                 unselectedTextColor = TextGray

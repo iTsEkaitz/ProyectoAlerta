@@ -15,10 +15,11 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.example.proyectoalerta.navigation.AppNavigation
 import com.example.proyectoalerta.navigation.Screen
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : ComponentActivity() {
 
-    private var targetScreen by mutableStateOf(Screen.Login)
+    private var targetScreen by mutableStateOf(getInitialScreen())
     private var alertId by mutableStateOf<String?>(null)
     private var alertEmisor by mutableStateOf<String?>(null)
     private var alertHora by mutableStateOf<String?>(null)
@@ -47,6 +48,11 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
     }
 
+    private fun getInitialScreen(): Screen {
+        val currentUser = runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull()
+        return if (currentUser != null) Screen.Home else Screen.Login
+    }
+
     private fun handleIntent(intent: Intent?) {
         val navigateTo = intent?.getStringExtra("navigate_to")
         if (navigateTo == "alert") {
@@ -54,6 +60,8 @@ class MainActivity : ComponentActivity() {
             alertId = intent.getStringExtra("alertaId") ?: ""
             alertEmisor = intent.getStringExtra("emisorNombre") ?: "Carlos Rivera"
             alertHora = intent.getStringExtra("hora") ?: ""
+        } else if (intent?.hasExtra("navigate_to") == true) {
+            targetScreen = getInitialScreen()
         }
     }
 
