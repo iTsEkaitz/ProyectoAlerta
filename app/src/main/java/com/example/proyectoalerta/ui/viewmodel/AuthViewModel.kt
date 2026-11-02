@@ -7,6 +7,7 @@ import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException
+import com.google.firebase.firestore.FirebaseFirestore
 
 /**
  * ViewModel encargado de la autenticación con Firebase.
@@ -92,7 +93,41 @@ class AuthViewModel(
         auth.createUserWithEmailAndPassword(trimmedEmail, password)
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
-                    onSuccess()
+                    val uid = auth.currentUser?.uid ?: ""
+                    val db = FirebaseFirestore.getInstance()
+
+                    // Crear grupo por defecto para el usuario recién registrado
+                    val groupRef = db.collection("groups").document()
+                    val groupId = groupRef.id
+                    val groupCode = "FAM-${(1000..9999).random()}"
+                    val groupData = mapOf(
+                        "nombreGrupo" to "Familia $trimmedFullName",
+                        "creadorId" to uid,
+                        "codigo" to groupCode,
+                        "members" to listOf(uid)
+                    )
+
+                    groupRef.set(groupData)
+                        .addOnSuccessListener {
+                            val userData = mapOf(
+                                "uid" to uid,
+                                "nombre" to trimmedFullName,
+                                "email" to trimmedEmail,
+                                "misGrupos" to listOf(groupId)
+                            )
+                            db.collection("usuarios").document(uid).set(userData)
+                                .addOnCompleteListener { onSuccess() }
+                        }
+                        .addOnFailureListener {
+                            val userData = mapOf(
+                                "uid" to uid,
+                                "nombre" to trimmedFullName,
+                                "email" to trimmedEmail,
+                                "misGrupos" to emptyList<String>()
+                            )
+                            db.collection("usuarios").document(uid).set(userData)
+                                .addOnCompleteListener { onSuccess() }
+                        }
                 } else {
                     val errorMessage = when (task.exception) {
                         is FirebaseAuthUserCollisionException -> "El correo ya está registrado"

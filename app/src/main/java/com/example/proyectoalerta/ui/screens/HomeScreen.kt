@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bluetooth
+import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -27,6 +27,8 @@ import com.example.proyectoalerta.ui.theme.GreenOk
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
 import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -40,12 +42,70 @@ fun HomeScreen(
     var isSending by remember { mutableStateOf(false) }
     var holdJob by remember { mutableStateOf<Job?>(null) }
 
+    var userName by remember { mutableStateOf("Usuario") }
+    var activeMembersCount by remember { mutableStateOf(1) }
+
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    // Registrar el tiempo exacto en que se compone la pantalla para filtrar toques fantasmas de apertura
+    val currentUid = FirebaseAuth.getInstance().currentUser?.uid ?: ""
+    val db = FirebaseFirestore.getInstance()
     val screenLoadTime = remember { System.currentTimeMillis() }
+
+    // Obtener nombre dinámico del usuario de Firestore o Auth
+    LaunchedEffect(currentUid) {
+        if (currentUid.isNotEmpty()) {
+            val authUser = FirebaseAuth.getInstance().currentUser
+            if (!authUser?.displayName.isNullOrBlank()) {
+                userName = authUser?.displayName ?: "Usuario"
+            }
+
+            db.collection("usuarios").document(currentUid)
+                .get()
+                .addOnSuccessListener { doc ->
+                    val nombre = doc.getString("nombre")
+                    if (!nombre.isNullOrBlank()) {
+                        userName = nombre
+                    }
+                }
+        }
+    }
+
+    // Obtener información del grupo seleccionado en GroupSession
+    LaunchedEffect(GroupSession.selectedGroupId) {
+        if (GroupSession.selectedGroupId.isNotEmpty()) {
+            db.collection("groups").document(GroupSession.selectedGroupId)
+                .get()
+                .addOnSuccessListener { doc ->
+                    val name = doc.getString("nombreGrupo") ?: doc.getString("name")
+                    if (!name.isNullOrBlank()) {
+                        GroupSession.selectedGroupName = name
+                    }
+                    val members = doc.get("members") as? List<*>
+                    if (members != null) {
+                        activeMembersCount = members.size
+                    }
+                }
+        } else {
+            if (currentUid.isNotEmpty()) {
+                db.collection("groups")
+                    .whereArrayContains("members", currentUid)
+                    .get()
+                    .addOnSuccessListener { snapshot ->
+                        if (!snapshot.isEmpty) {
+                            val doc = snapshot.documents.first()
+                            GroupSession.selectedGroupId = doc.id
+                            GroupSession.selectedGroupName = doc.getString("nombreGrupo") ?: "Mi Familia"
+                            val members = doc.get("members") as? List<*>
+                            if (members != null) {
+                                activeMembersCount = members.size
+                            }
+                        }
+                    }
+            }
+        }
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -55,8 +115,8 @@ fun HomeScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Header("Alerta de Pánico")
-            Text("Hola, Ana", fontSize = 28.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.Start))
-            Text("Familia Rivera · 4 miembros", color = TextGray, fontSize = 12.sp, modifier = Modifier.align(Alignment.Start))
+            Text("Hola, $userName", fontSize = 28.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.Start))
+            Text("${GroupSession.selectedGroupName} · $activeMembersCount miembros", color = TextGray, fontSize = 12.sp, modifier = Modifier.align(Alignment.Start))
             Spacer(modifier = Modifier.height(24.dp))
 
             Row(
@@ -67,11 +127,11 @@ fun HomeScreen(
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.Default.Bluetooth, contentDescription = null, tint = GreenOk)
+                Icon(Icons.Default.Group, contentDescription = null, tint = GreenOk)
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
-                    Text("Arduino Casa · Conectado", fontWeight = FontWeight.Bold, color = GreenOk, fontSize = 14.sp)
-                    Text("Bluetooth activo · WiFi inactivo", fontSize = 10.sp, color = GreenOk)
+                    Text(GroupSession.selectedGroupName, fontWeight = FontWeight.Bold, color = GreenOk, fontSize = 14.sp)
+                    Text("Grupo activo · Código: ${GroupSession.selectedGroupCode}", fontSize = 10.sp, color = GreenOk)
                 }
             }
 
@@ -92,7 +152,6 @@ fun HomeScreen(
                     .pointerInput(Unit) {
                         detectTapGestures(
                             onPress = {
-                                // Protección contra falsos toques o propagación del gesto de apertura de la app desde el launcher
                                 if (System.currentTimeMillis() - screenLoadTime < 1000) {
                                     return@detectTapGestures
                                 }
@@ -104,11 +163,14 @@ fun HomeScreen(
                                     isHolding = false
                                     isSending = true
 
-                                    // Envío de la alerta a Firestore (el emisor no navega a AlertScreen)
+                                    // Envío de la alerta a Firestore al grupo seleccionado
+                                    val targetGroupId = GroupSession.selectedGroupId.ifEmpty { "RIV-8K2M" }
                                     alertViewModel.sendPanicAlert(
+                                        emisorNombreDefault = userName,
+                                        grupoId = targetGroupId,
                                         onSuccess = {
                                             isSending = false
-                                            val message = "Alerta enviada a tu grupo familiar"
+                                            val message = "Alerta enviada a ${GroupSession.selectedGroupName}"
                                             Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                                             scope.launch {
                                                 snackbarHostState.showSnackbar(message)
@@ -151,7 +213,7 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.weight(1f))
             Text(
-                "Al activarlo, avisaremos a todos los miembros de tu familia.",
+                "Al activarlo, avisaremos a todos los miembros de ${GroupSession.selectedGroupName}.",
                 textAlign = TextAlign.Center,
                 color = TextGray,
                 fontSize = 12.sp,
