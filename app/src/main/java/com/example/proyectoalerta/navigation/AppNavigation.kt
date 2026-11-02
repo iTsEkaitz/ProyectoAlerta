@@ -37,7 +37,6 @@ fun AppNavigation(
     alertViewModel: AlertViewModel = remember { AlertViewModel() },
 ) {
     var currentScreen by remember { mutableStateOf(initialScreen) }
-    var previousScreen by remember { mutableStateOf(Screen.Home) }
 
     var activeAlertaId by remember { mutableStateOf(incomingAlertId ?: "") }
     var activeEmisor by remember { mutableStateOf(incomingAlertEmisor ?: "Carlos Rivera") }
@@ -56,9 +55,6 @@ fun AppNavigation(
     // Listener en tiempo real (Foreground) para interacción entre dispositivos
     DisposableEffect(Unit) {
         val listener = alertViewModel.listenForIncomingAlerts { id, emisor, hora ->
-            if (currentScreen != Screen.Alert) {
-                previousScreen = currentScreen
-            }
             activeAlertaId = id
             activeEmisor = emisor
             activeHora = hora
@@ -100,8 +96,8 @@ fun AppNavigation(
                     emisorNombre = activeEmisor,
                     hora = activeHora,
                     onClose = {
-                        // El receptor cierra la pantalla de alerta y regresa a su pantalla anterior
-                        currentScreen = if (previousScreen != Screen.Alert) previousScreen else Screen.Home
+                        // El botón Volver al inicio navega de vuelta a la pantalla principal (Home)
+                        currentScreen = Screen.Home
                     }
                 )
                 Screen.History -> HistoryScreen()
