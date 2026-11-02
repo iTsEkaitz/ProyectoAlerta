@@ -8,11 +8,5 @@
     <color name="teal_700">#FF018786</color>
     <color name="white">#FFFFFFFF</color>
     <string name="app_name">ProyectoAlerta</string>
-    <string name="gcm_defaultSenderId" translatable="false">353024739816</string>
-    <string name="google_api_key" translatable="false">AIzaSyA-UaC4thr7TAGmGZCU4nsC2E07TxW9f2o</string>
-    <string name="google_app_id" translatable="false">1:353024739816:android:0e7d641acbe70947a8bc5d</string>
-    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyA-UaC4thr7TAGmGZCU4nsC2E07TxW9f2o</string>
-    <string name="google_storage_bucket" translatable="false">proyectoalerta-80005.firebasestorage.app</string>
-    <string name="project_id" translatable="false">proyectoalerta-80005</string>
     <style name="Theme.ProyectoAlerta" parent="android:Theme.Material.Light.NoActionBar"/>
 </resources>

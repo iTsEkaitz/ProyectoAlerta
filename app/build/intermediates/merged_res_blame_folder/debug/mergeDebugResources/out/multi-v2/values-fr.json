@@ -1,44 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-50:/values-fr/values-fr.xml",
+            "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-48:/values-fr/values-fr.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\e273a5fb84b0faceb4077b84e3c311cc\\transformed\\credentials-1.2.0-rc01\\res\\values-fr\\values-fr.xml",
-                    "from": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "55,171",
-                        "endColumns": "115,118",
-                        "endOffsets": "166,285"
-                    },
-                    "to": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "105,221",
-                        "endColumns": "115,118",
-                        "endOffsets": "216,335"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\c99f3ccc7b8e7ad4a214698397df6c09\\transformed\\browser-1.4.0\\res\\values-fr\\values-fr.xml",
-                    "from": {
-                        "startLines": "2,3,4,5",
-                        "startColumns": "4,4,4,4",
-                        "startOffsets": "55,162,264,383",
-                        "endColumns": "106,101,118,104",
-                        "endOffsets": "157,259,378,483"
-                    },
-                    "to": {
-                        "startLines": "33,37,38,39",
-                        "startColumns": "4,4,4,4",
-                        "startOffsets": "3876,4270,4372,4491",
-                        "endColumns": "106,101,118,104",
-                        "endOffsets": "3978,4367,4486,4591"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\af8164329c388d2d4de9a536e7dc2d42\\transformed\\ui\\res\\values-fr\\values-fr.xml",
+                    "source": "C:\\Users\\aleja\\.gradle\\caches\\9.6.0\\transforms\\af8164329c388d2d4de9a536e7dc2d42\\transformed\\ui\\res\\values-fr\\values-fr.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -55,24 +21,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\151300ac062d1bc7091d1e79f697ed8c\\transformed\\foundation\\res\\values-fr\\values-fr.xml",
-                    "from": {
-                        "startLines": "2,3,4",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "55,169,258",
-                        "endColumns": "113,88,94",
-                        "endOffsets": "164,253,348"
-                    },
-                    "to": {
-                        "startLines": "4,122,123",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "340,13417,13506",
-                        "endColumns": "113,88,94",
-                        "endOffsets": "449,13501,13596"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\8f7301205055ff69cb1294408602a45a\\transformed\\play-services-base-18.0.1\\res\\values-fr\\values.xml",
+                    "source": "C:\\Users\\aleja\\.gradle\\caches\\9.6.0\\transforms\\8f7301205055ff69cb1294408602a45a\\transformed\\play-services-base-18.0.1\\res\\values-fr\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
@@ -89,7 +38,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\31d0ebd0814fabc627317f1e2c8f397d\\transformed\\core-1.16.0\\res\\values-fr\\values-fr.xml",
+                    "source": "C:\\Users\\aleja\\.gradle\\caches\\9.6.0\\transforms\\31d0ebd0814fabc627317f1e2c8f397d\\transformed\\core-1.16.0\\res\\values-fr\\values-fr.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
                         "startColumns": "4,4,4,4,4,4,4,4",
@@ -106,7 +55,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\155cf8a9fcfa338475999bfd5a2c1aec\\transformed\\play-services-basement-18.3.0\\res\\values-fr\\values.xml",
+                    "source": "C:\\Users\\aleja\\.gradle\\caches\\9.6.0\\transforms\\69c132f8b6279111092649c01ba5ab4c\\transformed\\play-services-basement-18.4.0\\res\\values-fr\\values.xml",
                     "from": {
                         "startLines": "4",
                         "startColumns": "0",
@@ -123,7 +72,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\20188183271ce6f5f13e1d6357ee3091\\transformed\\material3\\res\\values-fr\\values-fr.xml",
+                    "source": "C:\\Users\\aleja\\.gradle\\caches\\9.6.0\\transforms\\20188183271ce6f5f13e1d6357ee3091\\transformed\\material3\\res\\values-fr\\values-fr.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -140,7 +89,58 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\7e6a29919029d4790fc099cd4a3f24d0\\transformed\\material\\res\\values-fr\\values-fr.xml",
+                    "source": "C:\\Users\\aleja\\.gradle\\caches\\9.6.0\\transforms\\e273a5fb84b0faceb4077b84e3c311cc\\transformed\\credentials-1.2.0-rc01\\res\\values-fr\\values-fr.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,171",
+                        "endColumns": "115,118",
+                        "endOffsets": "166,285"
+                    },
+                    "to": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "105,221",
+                        "endColumns": "115,118",
+                        "endOffsets": "216,335"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\aleja\\.gradle\\caches\\9.6.0\\transforms\\c99f3ccc7b8e7ad4a214698397df6c09\\transformed\\browser-1.4.0\\res\\values-fr\\values-fr.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,162,264,383",
+                        "endColumns": "106,101,118,104",
+                        "endOffsets": "157,259,378,483"
+                    },
+                    "to": {
+                        "startLines": "33,37,38,39",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "3876,4270,4372,4491",
+                        "endColumns": "106,101,118,104",
+                        "endOffsets": "3978,4367,4486,4591"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\aleja\\.gradle\\caches\\9.6.0\\transforms\\151300ac062d1bc7091d1e79f697ed8c\\transformed\\foundation\\res\\values-fr\\values-fr.xml",
+                    "from": {
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,169,258",
+                        "endColumns": "113,88,94",
+                        "endOffsets": "164,253,348"
+                    },
+                    "to": {
+                        "startLines": "4,122,123",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "340,13417,13506",
+                        "endColumns": "113,88,94",
+                        "endOffsets": "449,13501,13596"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\aleja\\.gradle\\caches\\9.6.0\\transforms\\7e6a29919029d4790fc099cd4a3f24d0\\transformed\\material\\res\\values-fr\\values-fr.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

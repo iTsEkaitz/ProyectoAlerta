@@ -249,11 +249,7 @@
     <string name="fallback_menu_item_copy_link">Copy link</string>
     <string name="fallback_menu_item_open_in_browser">Open in browser</string>
     <string name="fallback_menu_item_share_link">Share link</string>
-    <string name="gcm_defaultSenderId" translatable="false">353024739816</string>
-    <string name="google_api_key" translatable="false">AIzaSyA-UaC4thr7TAGmGZCU4nsC2E07TxW9f2o</string>
-    <string name="google_app_id" translatable="false">1:353024739816:android:0e7d641acbe70947a8bc5d</string>
-    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyA-UaC4thr7TAGmGZCU4nsC2E07TxW9f2o</string>
-    <string name="google_storage_bucket" translatable="false">proyectoalerta-80005.firebasestorage.app</string>
+    <string name="fcm_fallback_notification_channel_label">Miscellaneous</string>
     <string name="in_progress">In progress</string>
     <string name="indeterminate">Partially checked</string>
     <string name="m3c_bottom_sheet_collapse_description">Collapse bottom sheet</string>
@@ -329,7 +325,6 @@
     <string name="mc2_snackbar_pane_title">Alert</string>
     <string name="navigation_menu">"Navigation menu"</string>
     <string name="not_selected">Not selected</string>
-    <string name="project_id" translatable="false">proyectoalerta-80005</string>
     <string name="range_end">"Range end"</string>
     <string name="range_start">"Range start"</string>
     <string name="selected">Selected</string>
@@ -379,6 +374,14 @@
         <item name="android:windowTranslucentStatus">true</item>
         <item name="android:windowTranslucentNavigation">true</item>
     </style>
+    <style name="Theme.PlayCore.Transparent" parent="android:Theme">
+<item name="android:windowIsTranslucent">true</item>
+<item name="android:windowBackground">@android:color/transparent</item>
+<item name="android:windowContentOverlay">@null</item>
+<item name="android:windowNoTitle">true</item>
+<item name="android:windowIsFloating">true</item>
+<item name="android:backgroundDimEnabled">false</item>
+</style>
     <style name="Theme.ProyectoAlerta" parent="android:Theme.Material.Light.NoActionBar"/>
     <style name="Widget.Compat.NotificationActionContainer" parent=""/>
     <style name="Widget.Compat.NotificationActionText" parent=""/>

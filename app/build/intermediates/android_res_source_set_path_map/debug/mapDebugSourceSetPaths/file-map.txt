@@ -1,9 +1,8 @@
-com.example.proyectoalerta.app-pngs-0 C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\build\generated\res\pngs\debug
-com.example.proyectoalerta.app-res-1 C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\build\generated\res\processDebugGoogleServices
-com.example.proyectoalerta.app-updated_navigation_xml-2 C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\build\generated\updated_navigation_xml\debug
-com.example.proyectoalerta.app-packageDebugResources-3 C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.example.proyectoalerta.app-packageDebugResources-4 C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.example.proyectoalerta.app-debug-5 C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.example.proyectoalerta.app-debug-6 C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\debug\res
-com.example.proyectoalerta.app-main-7 C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\res
-gradleHome-0 C:\Users\Lenovo\.gradle
+com.example.proyectoalerta.app-pngs-0 C:\Users\aleja\StudioProjects\ProyectoAlerta\app\build\generated\res\pngs\debug
+com.example.proyectoalerta.app-updated_navigation_xml-1 C:\Users\aleja\StudioProjects\ProyectoAlerta\app\build\generated\updated_navigation_xml\debug
+com.example.proyectoalerta.app-packageDebugResources-2 C:\Users\aleja\StudioProjects\ProyectoAlerta\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.example.proyectoalerta.app-packageDebugResources-3 C:\Users\aleja\StudioProjects\ProyectoAlerta\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.example.proyectoalerta.app-debug-4 C:\Users\aleja\StudioProjects\ProyectoAlerta\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.example.proyectoalerta.app-debug-5 C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\debug\res
+com.example.proyectoalerta.app-main-6 C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\res
+gradleHome-0 C:\Users\aleja\.gradle
