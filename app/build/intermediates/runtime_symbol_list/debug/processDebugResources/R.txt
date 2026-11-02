@@ -344,6 +344,11 @@ int string fallback_menu_item_copy_link 0x7f0a0025
 int string fallback_menu_item_open_in_browser 0x7f0a0026
 int string fallback_menu_item_share_link 0x7f0a0027
 int string fcm_fallback_notification_channel_label 0x7f0a0028
+int string gcm_defaultSenderId 0x7f0a007d
+int string google_api_key 0x7f0a007e
+int string google_app_id 0x7f0a007f
+int string google_crash_reporting_api_key 0x7f0a0080
+int string google_storage_bucket 0x7f0a0081
 int string in_progress 0x7f0a0029
 int string indeterminate 0x7f0a002a
 int string m3c_bottom_sheet_collapse_description 0x7f0a002b
@@ -415,6 +420,7 @@ int string m3c_wide_navigation_rail_pane_title 0x7f0a006c
 int string mc2_snackbar_pane_title 0x7f0a006d
 int string navigation_menu 0x7f0a006e
 int string not_selected 0x7f0a006f
+int string project_id 0x7f0a0082
 int string range_end 0x7f0a0070
 int string range_start 0x7f0a0071
 int string selected 0x7f0a0072
