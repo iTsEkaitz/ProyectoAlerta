@@ -3,7 +3,9 @@ package com.example.proyectoalerta.ui.screens
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -34,12 +36,15 @@ fun LoginScreen(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val scrollState = rememberScrollState()
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .padding(24.dp)
                 .fillMaxSize()
+                .verticalScroll(scrollState)
+                .imePadding()
+                .padding(24.dp)
         ) {
             Header("Alerta de Pánico")
             Spacer(modifier = Modifier.height(40.dp))
@@ -88,7 +93,10 @@ fun LoginScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = PanicRed),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = PanicRed,
+                    contentColor = Color.White,
+                ),
                 shape = RoundedCornerShape(50),
             ) {
                 if (isLoading) {
@@ -98,7 +106,7 @@ fun LoginScreen(
                         strokeWidth = 2.dp,
                     )
                 } else {
-                    Text("Iniciar sesión", fontWeight = FontWeight.Bold)
+                    Text("Iniciar sesión", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 16.sp)
                 }
             }
 
@@ -109,7 +117,7 @@ fun LoginScreen(
                 Text("Olvidé contraseña", color = PanicRed, fontSize = 12.sp)
             }
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(24.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
@@ -123,6 +131,8 @@ fun LoginScreen(
                     modifier = Modifier.clickable { onRegisterClick() },
                 )
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
         }
 
         SnackbarHost(
