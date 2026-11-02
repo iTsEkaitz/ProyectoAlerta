@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "353024739816",
+    "project_id": "proyectoalerta-80005",
+    "storage_bucket": "proyectoalerta-80005.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:353024739816:android:0e7d641acbe70947a8bc5d",
+        "android_client_info": {
+          "package_name": "com.example.proyectoalerta"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-UaC4thr7TAGmGZCU4nsC2E07TxW9f2o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
