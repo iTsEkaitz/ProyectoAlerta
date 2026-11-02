@@ -1,5 +1,6 @@
 package com.example.proyectoalerta.ui.screens
 
+import android.util.Patterns
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -33,12 +34,74 @@ fun RegisterScreen(
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
+
+    var fullNameError by remember { mutableStateOf<String?>(null) }
+    var emailError by remember { mutableStateOf<String?>(null) }
+    var usernameError by remember { mutableStateOf<String?>(null) }
+    var passwordError by remember { mutableStateOf<String?>(null) }
+    var confirmPasswordError by remember { mutableStateOf<String?>(null) }
+
     var isLoading by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
+
+    fun validateInputs(): Boolean {
+        var isValid = true
+
+        if (fullName.trim().isEmpty()) {
+            fullNameError = "El nombre completo es obligatorio"
+            isValid = false
+        } else {
+            fullNameError = null
+        }
+
+        val trimmedEmail = email.trim()
+        if (trimmedEmail.isEmpty()) {
+            emailError = "El correo electrónico es obligatorio"
+            isValid = false
+        } else if (!Patterns.EMAIL_ADDRESS.matcher(trimmedEmail).matches()) {
+            emailError = "Formato de correo no válido (ej. usuario@dominio.com)"
+            isValid = false
+        } else {
+            emailError = null
+        }
+
+        if (username.trim().isEmpty()) {
+            usernameError = "El nombre de usuario es obligatorio"
+            isValid = false
+        } else {
+            usernameError = null
+        }
+
+        val hasMinLength = password.length >= 8
+        val hasUpperCase = password.any { it.isUpperCase() }
+        val hasNumber = password.any { it.isDigit() }
+
+        if (password.isEmpty()) {
+            passwordError = "La contraseña es obligatoria"
+            isValid = false
+        } else if (!hasMinLength || !hasUpperCase || !hasNumber) {
+            passwordError = "Mínimo 8 caracteres, una mayúscula y un número"
+            isValid = false
+        } else {
+            passwordError = null
+        }
+
+        if (confirmPassword.isEmpty()) {
+            confirmPasswordError = "Confirma tu contraseña"
+            isValid = false
+        } else if (password != confirmPassword) {
+            confirmPasswordError = "Las contraseñas no coinciden"
+            isValid = false
+        } else {
+            confirmPasswordError = null
+        }
+
+        return isValid
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -56,29 +119,54 @@ fun RegisterScreen(
             CustomTextField(
                 label = "Nombre completo",
                 value = fullName,
-                onValueChange = { fullName = it },
+                onValueChange = {
+                    fullName = it
+                    if (fullNameError != null) fullNameError = null
+                },
+                isError = fullNameError != null,
+                errorMessage = fullNameError,
             )
             CustomTextField(
                 label = "Correo electrónico",
                 value = email,
-                onValueChange = { email = it },
+                onValueChange = {
+                    email = it
+                    if (emailError != null) emailError = null
+                },
+                isError = emailError != null,
+                errorMessage = emailError,
             )
             CustomTextField(
                 label = "Usuario",
                 value = username,
-                onValueChange = { username = it },
+                onValueChange = {
+                    username = it
+                    if (usernameError != null) usernameError = null
+                },
+                isError = usernameError != null,
+                errorMessage = usernameError,
             )
             CustomTextField(
                 label = "Contraseña",
                 value = password,
-                onValueChange = { password = it },
+                onValueChange = {
+                    password = it
+                    if (passwordError != null) passwordError = null
+                },
                 isPassword = true,
+                isError = passwordError != null,
+                errorMessage = passwordError,
             )
             CustomTextField(
                 label = "Confirmar contraseña",
                 value = confirmPassword,
-                onValueChange = { confirmPassword = it },
+                onValueChange = {
+                    confirmPassword = it
+                    if (confirmPasswordError != null) confirmPasswordError = null
+                },
                 isPassword = true,
+                isError = confirmPasswordError != null,
+                errorMessage = confirmPasswordError,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -107,6 +195,8 @@ fun RegisterScreen(
             Spacer(modifier = Modifier.height(24.dp))
             Button(
                 onClick = {
+                    if (!validateInputs()) return@Button
+
                     isLoading = true
                     authViewModel.register(
                         email = email,
@@ -128,7 +218,6 @@ fun RegisterScreen(
                         },
                         onError = { errorMessage ->
                             isLoading = false
-                            // Cumplimiento ISO 27400: Limpiar contraseñas en memoria
                             password = ""
                             confirmPassword = ""
                             Toast.makeText(context, errorMessage, Toast.LENGTH_SHORT).show()

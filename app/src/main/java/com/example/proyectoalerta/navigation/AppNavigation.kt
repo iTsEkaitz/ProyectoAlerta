@@ -10,21 +10,27 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.example.proyectoalerta.data.SecurePreferencesManager
 import com.example.proyectoalerta.ui.screens.*
 import com.example.proyectoalerta.ui.theme.BgLight
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
 import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
+import com.google.firebase.auth.FirebaseAuth
 
 enum class Screen { Login, Register, Recover, Home, Alert, History, Group, Config, Create }
 
@@ -37,28 +43,47 @@ fun AppNavigation(
     alertViewModel: AlertViewModel = remember { AlertViewModel() },
 ) {
     var currentScreen by remember { mutableStateOf(initialScreen) }
+    var previousScreen by remember { mutableStateOf(Screen.Home) }
 
     var activeAlertaId by remember { mutableStateOf(incomingAlertId ?: "") }
     var activeEmisor by remember { mutableStateOf(incomingAlertEmisor ?: "Carlos Rivera") }
     var activeHora by remember { mutableStateOf(incomingAlertHora ?: "") }
 
+    var showLogoutDialog by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+
+    // Actualizar pantalla cuando cambia la pantalla inicial recibida por Intent o estado de autenticación
+    LaunchedEffect(initialScreen) {
+        currentScreen = initialScreen
+    }
+
     // Si se activa externamente mediante Intent (Notificación FCM)
-    LaunchedEffect(initialScreen, incomingAlertId, incomingAlertEmisor, incomingAlertHora) {
-        if (initialScreen == Screen.Alert) {
+    LaunchedEffect(incomingAlertId, incomingAlertEmisor, incomingAlertHora) {
+        if (incomingAlertId != null) {
             currentScreen = Screen.Alert
-            incomingAlertId?.let { activeAlertaId = it }
-            incomingAlertEmisor?.let { activeEmisor = it }
-            incomingAlertHora?.let { activeHora = it }
+            activeAlertaId = incomingAlertId
+            activeEmisor = incomingAlertEmisor ?: "Carlos Rivera"
+            activeHora = incomingAlertHora ?: ""
         }
     }
 
     // Listener en tiempo real (Foreground) para interacción entre dispositivos
     DisposableEffect(Unit) {
         val listener = alertViewModel.listenForIncomingAlerts { id, emisor, hora ->
-            activeAlertaId = id
-            activeEmisor = emisor
-            activeHora = hora
-            currentScreen = Screen.Alert
+            // Solo mostrar la pantalla de alerta si el usuario ya está logueado
+            // y en una pantalla principal (Home, History, Group, Config)
+            if (currentScreen in listOf(Screen.Home, Screen.History, Screen.Group, Screen.Config)) {
+                previousScreen = currentScreen
+                activeAlertaId = id
+                activeEmisor = emisor
+                activeHora = hora
+                currentScreen = Screen.Alert
+            } else {
+                // Si está en Login o Register, guardamos la alerta como pendiente
+                // pero NO navegamos. Se podría mostrar después del login.
+                // Por ahora, simplemente la ignoramos para no romper el flujo.
+                println("Alerta recibida en pantalla $currentScreen. Ignorada hasta login.")
+            }
         }
         onDispose {
             listener?.remove()
@@ -69,7 +94,11 @@ fun AppNavigation(
         bottomBar = {
             // Mostrar menú solo en pantallas principales
             if (currentScreen in listOf(Screen.Home, Screen.History, Screen.Group, Screen.Config)) {
-                BottomNavBar(currentScreen) { currentScreen = it }
+                BottomNavBar(
+                    currentScreen = currentScreen,
+                    onNavigate = { currentScreen = it },
+                    onLogoutClick = { showLogoutDialog = true }
+                )
             }
         }
     ) { paddingValues ->
@@ -96,8 +125,8 @@ fun AppNavigation(
                     emisorNombre = activeEmisor,
                     hora = activeHora,
                     onClose = {
-                        // El botón Volver al inicio navega de vuelta a la pantalla principal (Home)
-                        currentScreen = Screen.Home
+                        // El receptor cierra la pantalla de alerta y regresa a su pantalla anterior
+                        currentScreen = if (previousScreen != Screen.Alert) previousScreen else Screen.Home
                     }
                 )
                 Screen.History -> HistoryScreen()
@@ -107,11 +136,47 @@ fun AppNavigation(
             }
         }
     }
+
+    // Diálogo de confirmación de cierre de sesión
+    if (showLogoutDialog) {
+        AlertDialog(
+            onDismissRequest = { showLogoutDialog = false },
+            title = { Text("Cerrar sesión", fontWeight = FontWeight.Bold) },
+            text = { Text("¿Estás seguro que deseas salir de tu cuenta?") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showLogoutDialog = false
+                        runCatching {
+                            FirebaseAuth.getInstance().signOut()
+                        }
+                        runCatching {
+                            SecurePreferencesManager(context).clear()
+                        }
+                        currentScreen = Screen.Login
+                    }
+                ) {
+                    Text("Confirmar", color = PanicRed, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showLogoutDialog = false }
+                ) {
+                    Text("Cancelar", color = TextGray)
+                }
+            }
+        )
+    }
 }
 
-// ---- BARRA DE NAVEGACIÓN INFERIOR (Agregado botón Salir) ----
+// ---- BARRA DE NAVEGACIÓN INFERIOR ----
 @Composable
-fun BottomNavBar(currentScreen: Screen, onNavigate: (Screen) -> Unit) {
+fun BottomNavBar(
+    currentScreen: Screen,
+    onNavigate: (Screen) -> Unit,
+    onLogoutClick: () -> Unit
+) {
     NavigationBar(containerColor = Color(0xFFF1EAE6)) {
         NavigationBarItem(
             icon = { Icon(Icons.Default.Home, contentDescription = "Inicio") },
@@ -141,12 +206,12 @@ fun BottomNavBar(currentScreen: Screen, onNavigate: (Screen) -> Unit) {
             onClick = { onNavigate(Screen.Config) },
             colors = NavigationBarItemDefaults.colors(selectedIconColor = PanicRed, selectedTextColor = PanicRed)
         )
-        // NUEVO BOTÓN PARA CERRAR SESIÓN
+        // BOTÓN PARA CERRAR SESIÓN
         NavigationBarItem(
             icon = { Icon(Icons.Default.ExitToApp, contentDescription = "Salir") },
             label = { Text("Salir", fontSize = 10.sp) },
             selected = false,
-            onClick = { onNavigate(Screen.Login) },
+            onClick = { onLogoutClick() },
             colors = NavigationBarItemDefaults.colors(
                 unselectedIconColor = TextGray,
                 unselectedTextColor = TextGray

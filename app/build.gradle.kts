@@ -54,6 +54,9 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation("androidx.compose.material:material-icons-extended")
 
+    // Security Crypto (EncryptedSharedPreferences - ISO 27400)
+    implementation("androidx.security:security-crypto:1.0.0")
+
     // Firebase BoM, Auth, Firestore & FCM (Cloud Messaging)
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-auth")

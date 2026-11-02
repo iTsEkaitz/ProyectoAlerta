@@ -1,5 +1,6 @@
 package com.example.proyectoalerta.ui.screens
 
+import android.util.Patterns
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -15,11 +16,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.proyectoalerta.data.SecurePreferencesManager
 import com.example.proyectoalerta.ui.components.CustomTextField
 import com.example.proyectoalerta.ui.components.Header
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
 import com.example.proyectoalerta.ui.viewmodel.AuthViewModel
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
 @Composable
@@ -31,12 +34,47 @@ fun LoginScreen(
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+
+    var emailError by remember { mutableStateOf<String?>(null) }
+    var passwordError by remember { mutableStateOf<String?>(null) }
+
     var isLoading by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
+
+    fun validateInputs(): Boolean {
+        var isValid = true
+        val trimmedEmail = email.trim()
+
+        if (trimmedEmail.isEmpty()) {
+            emailError = "El correo electrónico es obligatorio"
+            isValid = false
+        } else if (!Patterns.EMAIL_ADDRESS.matcher(trimmedEmail).matches()) {
+            emailError = "Formato de correo no válido (ej. usuario@dominio.com)"
+            isValid = false
+        } else {
+            emailError = null
+        }
+
+        val hasMinLength = password.length >= 8
+        val hasUpperCase = password.any { it.isUpperCase() }
+        val hasNumber = password.any { it.isDigit() }
+
+        if (password.isEmpty()) {
+            passwordError = "La contraseña es obligatoria"
+            isValid = false
+        } else if (!hasMinLength || !hasUpperCase || !hasNumber) {
+            passwordError = "Mínimo 8 caracteres, una mayúscula y un número"
+            isValid = false
+        } else {
+            passwordError = null
+        }
+
+        return isValid
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -56,31 +94,45 @@ fun LoginScreen(
             CustomTextField(
                 label = "Correo electrónico",
                 value = email,
-                onValueChange = { email = it },
+                onValueChange = {
+                    email = it
+                    if (emailError != null) emailError = null
+                },
+                isError = emailError != null,
+                errorMessage = emailError,
             )
             CustomTextField(
                 label = "Contraseña",
                 value = password,
-                onValueChange = { password = it },
+                onValueChange = {
+                    password = it
+                    if (passwordError != null) passwordError = null
+                },
                 isPassword = true,
+                isError = passwordError != null,
+                errorMessage = passwordError,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
             Button(
                 onClick = {
+                    if (!validateInputs()) return@Button
+
                     isLoading = true
                     authViewModel.login(
                         email = email,
                         password = password,
                         onSuccess = {
                             isLoading = false
-                            // ISO 27400: Limpiar la contraseña en memoria inmediatamente tras el envío
+                            // ISO 27400: Guardar UID del usuario cifrado y limpiar la contraseña en memoria
+                            FirebaseAuth.getInstance().currentUser?.uid?.let { uid ->
+                                SecurePreferencesManager(context).saveUserUid(uid)
+                            }
                             password = ""
                             onLoginSuccess()
                         },
                         onError = { errorMessage ->
                             isLoading = false
-                            // ISO 27400: Limpiar la contraseña en memoria tras fallos
                             password = ""
                             Toast.makeText(context, errorMessage, Toast.LENGTH_SHORT).show()
                             scope.launch {

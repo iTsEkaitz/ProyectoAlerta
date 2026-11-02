@@ -21,19 +21,30 @@ fun CustomTextField(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
-    isPassword: Boolean = false
+    isPassword: Boolean = false,
+    isError: Boolean = false,
+    errorMessage: String? = null,
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(label, fontSize = 10.sp, color = TextGray) },
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        label = { Text(label, fontSize = 10.sp, color = if (isError) PanicRed else TextGray) },
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
         shape = RoundedCornerShape(8.dp),
         singleLine = true,
+        isError = isError,
+        supportingText = if (isError && !errorMessage.isNullOrBlank()) {
+            { Text(errorMessage, color = PanicRed, fontSize = 10.sp) }
+        } else null,
         visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
         colors = OutlinedTextFieldDefaults.colors(
             unfocusedBorderColor = BorderGray,
-            focusedBorderColor = PanicRed
-        )
+            focusedBorderColor = PanicRed,
+            errorBorderColor = PanicRed,
+            errorLabelColor = PanicRed,
+            errorSupportingTextColor = PanicRed,
+        ),
     )
 }
