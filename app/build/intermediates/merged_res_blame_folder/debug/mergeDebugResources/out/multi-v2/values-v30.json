@@ -4,7 +4,7 @@
             "outputFile": "com.example.proyectoalerta.app-mergeDebugResources-49:/values-v30/values-v30.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\20188183271ce6f5f13e1d6357ee3091\\transformed\\material3\\res\\values-v30\\values-v30.xml",
+                    "source": "C:\\Users\\aleja\\.gradle\\caches\\9.6.0\\transforms\\20188183271ce6f5f13e1d6357ee3091\\transformed\\material3\\res\\values-v30\\values-v30.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
