@@ -31,26 +31,37 @@ enum class Screen { Login, Register, Recover, Home, Alert, History, Group, Confi
 @Composable
 fun AppNavigation(
     initialScreen: Screen = Screen.Login,
+    incomingAlertId: String? = null,
     incomingAlertEmisor: String? = null,
+    incomingAlertHora: String? = null,
     alertViewModel: AlertViewModel = remember { AlertViewModel() },
 ) {
     var currentScreen by remember { mutableStateOf(initialScreen) }
-    var alertEmisor by remember { mutableStateOf(incomingAlertEmisor ?: "Carlos Rivera") }
+    var previousScreen by remember { mutableStateOf(Screen.Home) }
+
+    var activeAlertaId by remember { mutableStateOf(incomingAlertId ?: "") }
+    var activeEmisor by remember { mutableStateOf(incomingAlertEmisor ?: "Carlos Rivera") }
+    var activeHora by remember { mutableStateOf(incomingAlertHora ?: "") }
 
     // Si se activa externamente mediante Intent (Notificación FCM)
-    LaunchedEffect(initialScreen, incomingAlertEmisor) {
+    LaunchedEffect(initialScreen, incomingAlertId, incomingAlertEmisor, incomingAlertHora) {
         if (initialScreen == Screen.Alert) {
             currentScreen = Screen.Alert
-            if (incomingAlertEmisor != null) {
-                alertEmisor = incomingAlertEmisor
-            }
+            incomingAlertId?.let { activeAlertaId = it }
+            incomingAlertEmisor?.let { activeEmisor = it }
+            incomingAlertHora?.let { activeHora = it }
         }
     }
 
-    // Listener en tiempo real (Foreground) para interacción entre dispositivos (Sesión 10)
+    // Listener en tiempo real (Foreground) para interacción entre dispositivos
     DisposableEffect(Unit) {
-        val listener = alertViewModel.listenForIncomingAlerts { emisor ->
-            alertEmisor = emisor
+        val listener = alertViewModel.listenForIncomingAlerts { id, emisor, hora ->
+            if (currentScreen != Screen.Alert) {
+                previousScreen = currentScreen
+            }
+            activeAlertaId = id
+            activeEmisor = emisor
+            activeHora = hora
             currentScreen = Screen.Alert
         }
         onDispose {
@@ -85,8 +96,13 @@ fun AppNavigation(
                 Screen.Recover -> RecoverScreen(onBack = { currentScreen = Screen.Login })
                 Screen.Home -> HomeScreen()
                 Screen.Alert -> AlertScreen(
-                    emisorNombre = alertEmisor,
-                    onConfirm = { currentScreen = Screen.Home }
+                    alertaId = activeAlertaId,
+                    emisorNombre = activeEmisor,
+                    hora = activeHora,
+                    onClose = {
+                        // El receptor cierra la pantalla de alerta y regresa a su pantalla anterior
+                        currentScreen = if (previousScreen != Screen.Alert) previousScreen else Screen.Home
+                    }
                 )
                 Screen.History -> HistoryScreen()
                 Screen.Group -> GroupScreen(onCreateGroupClick = { currentScreen = Screen.Create })

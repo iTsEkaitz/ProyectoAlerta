@@ -19,7 +19,9 @@ import com.example.proyectoalerta.navigation.Screen
 class MainActivity : ComponentActivity() {
 
     private var targetScreen by mutableStateOf(Screen.Login)
+    private var alertId by mutableStateOf<String?>(null)
     private var alertEmisor by mutableStateOf<String?>(null)
+    private var alertHora by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,7 +33,9 @@ class MainActivity : ComponentActivity() {
             MaterialTheme {
                 AppNavigation(
                     initialScreen = targetScreen,
+                    incomingAlertId = alertId,
                     incomingAlertEmisor = alertEmisor,
+                    incomingAlertHora = alertHora,
                 )
             }
         }
@@ -47,7 +51,9 @@ class MainActivity : ComponentActivity() {
         val navigateTo = intent?.getStringExtra("navigate_to")
         if (navigateTo == "alert") {
             targetScreen = Screen.Alert
+            alertId = intent.getStringExtra("alertaId") ?: ""
             alertEmisor = intent.getStringExtra("emisorNombre") ?: "Carlos Rivera"
+            alertHora = intent.getStringExtra("hora") ?: ""
         }
     }
 

@@ -19,7 +19,6 @@ class AlertFirebaseMessagingService : FirebaseMessagingService() {
     override fun onNewToken(token: String) {
         super.onNewToken(token)
         Log.d(TAG, "Nuevo FCM Token recibido: $token")
-        // Aquí se puede guardar o actualizar el token en Firestore bajo el usuario actual
     }
 
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
@@ -28,8 +27,9 @@ class AlertFirebaseMessagingService : FirebaseMessagingService() {
         val data = remoteMessage.data
         val tipo = data["tipo"] ?: data["type"] ?: ""
 
-        // Solo procesar si el tipo es alerta_panico
         if (tipo == "alerta_panico" || remoteMessage.notification != null) {
+            val alertaId = data["alertaId"] ?: ""
+            val hora = data["hora"] ?: ""
             val emisorNombre = data["emisorNombre"]
                 ?: remoteMessage.notification?.title
                 ?: "Un miembro de tu familia"
@@ -38,19 +38,26 @@ class AlertFirebaseMessagingService : FirebaseMessagingService() {
                 ?: remoteMessage.notification?.body
                 ?: "$emisorNombre ha activado la alerta de pánico."
 
-            showPanicNotification(emisorNombre, mensaje)
+            showPanicNotification(alertaId, emisorNombre, hora, mensaje)
         }
     }
 
-    private fun showPanicNotification(emisorNombre: String, mensaje: String) {
+    private fun showPanicNotification(
+        alertaId: String,
+        emisorNombre: String,
+        hora: String,
+        mensaje: String,
+    ) {
         val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         createNotificationChannel(notificationManager)
 
-        // Intent para abrir MainActivity directamente en AlertScreen
+        // Intent para abrir MainActivity directamente en AlertScreen con los datos reales
         val intent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             putExtra("navigate_to", "alert")
+            putExtra("alertaId", alertaId)
             putExtra("emisorNombre", emisorNombre)
+            putExtra("hora", hora)
         }
 
         val pendingIntent = PendingIntent.getActivity(
@@ -87,7 +94,7 @@ class AlertFirebaseMessagingService : FirebaseMessagingService() {
                 "Alertas de Pánico Familiares",
                 NotificationManager.IMPORTANCE_HIGH,
             ).apply {
-                description = "Notificaciones de emergencia de alta prioridad con sonido y vibración"
+                description = "Notificaciones de emergencia con sonido y vibración"
                 enableLights(true)
                 lightColor = Color.RED
                 enableVibration(true)
