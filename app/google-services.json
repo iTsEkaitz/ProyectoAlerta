@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:353024739816:android:9e986e4ffe1714afa8bc5d",
+        "mobilesdk_app_id": "1:353024739816:android:0e7d641acbe70947a8bc5d",
         "android_client_info": {
-          "package_name": "Proyecto.Alerta.App"
+          "package_name": "com.example.proyectoalerta"
         }
       },
       "oauth_client": [],
