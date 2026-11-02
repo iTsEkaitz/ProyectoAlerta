@@ -89,6 +89,7 @@ MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Lenovo\
 MERGED from [com.google.android.libraries.identity.googleid:googleid:1.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bdf5786417764961bbfee614beecb4e9\transformed\googleid-1.1.0\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\e958f271e0439cd803e7673bfd47cebe\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
 MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\fdacbd607ddfca21defab2affadf3592\transformed\core-viewtree-1.0.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.security:security-crypto:1.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1823a360401673ab9227614bb74ec396\transformed\security-crypto-1.0.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\95291d5fd7b0301b93436d4c37946838\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [com.google.firebase:firebase-components:18.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\5e2e186baf4d134c6a0cb974fdbc2141\transformed\firebase-components-18.0.0\AndroidManifest.xml:15:1-20:12
 MERGED from [com.google.firebase:firebase-datatransport:18.2.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f63f0af65b7b7013f3ffa56504fef31e\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:15:1-31:12
@@ -206,7 +207,7 @@ MERGED from [com.google.android.play:core-common:2.0.3] C:\Users\Lenovo\.gradle\
 	android:icon
 		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:12:9-43
 	android:allowBackup
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:9:9-35
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:9:9-36
 	android:theme
 		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:16:9-52
 	android:dataExtractionRules
@@ -421,6 +422,8 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Le
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\e958f271e0439cd803e7673bfd47cebe\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\fdacbd607ddfca21defab2affadf3592\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
 MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\fdacbd607ddfca21defab2affadf3592\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.security:security-crypto:1.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1823a360401673ab9227614bb74ec396\transformed\security-crypto-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.security:security-crypto:1.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1823a360401673ab9227614bb74ec396\transformed\security-crypto-1.0.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\95291d5fd7b0301b93436d4c37946838\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\95291d5fd7b0301b93436d4c37946838\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [com.google.firebase:firebase-components:18.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\5e2e186baf4d134c6a0cb974fdbc2141\transformed\firebase-components-18.0.0\AndroidManifest.xml:18:5-44

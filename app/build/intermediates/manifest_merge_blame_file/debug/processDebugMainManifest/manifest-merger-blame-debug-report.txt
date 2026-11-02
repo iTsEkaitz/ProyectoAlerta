@@ -46,8 +46,8 @@
 24
 25    <application
 25-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:8:5-38:19
-26        android:allowBackup="true"
-26-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:9:9-35
+26        android:allowBackup="false"
+26-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:9:9-36
 27        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 27-->[androidx.core:core:1.16.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
 28        android:dataExtractionRules="@xml/data_extraction_rules"

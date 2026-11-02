@@ -21,8 +21,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.example.proyectoalerta.data.SecurePreferencesManager
 import com.example.proyectoalerta.ui.screens.*
 import com.example.proyectoalerta.ui.theme.BgLight
 import com.example.proyectoalerta.ui.theme.PanicRed
@@ -48,6 +50,7 @@ fun AppNavigation(
     var activeHora by remember { mutableStateOf(incomingAlertHora ?: "") }
 
     var showLogoutDialog by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     // Actualizar pantalla cuando cambia la pantalla inicial recibida por Intent o estado de autenticación
     LaunchedEffect(initialScreen) {
@@ -137,7 +140,12 @@ fun AppNavigation(
                 TextButton(
                     onClick = {
                         showLogoutDialog = false
-                        runCatching { FirebaseAuth.getInstance().signOut() }
+                        runCatching {
+                            FirebaseAuth.getInstance().signOut()
+                        }
+                        runCatching {
+                            SecurePreferencesManager(context).clear()
+                        }
                         currentScreen = Screen.Login
                     }
                 ) {
