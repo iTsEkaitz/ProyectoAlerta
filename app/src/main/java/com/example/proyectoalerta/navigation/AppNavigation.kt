@@ -63,7 +63,7 @@ fun AppNavigation() {
                     onSave = { currentScreen = Screen.Login }
                 )
                 Screen.Recover -> RecoverScreen(onBack = { currentScreen = Screen.Login })
-                Screen.Home -> HomeScreen(onAlertTriggered = { currentScreen = Screen.Alert })
+                Screen.Home -> HomeScreen()
                 Screen.Alert -> AlertScreen(onConfirm = { currentScreen = Screen.Home })
                 Screen.History -> HistoryScreen()
                 Screen.Group -> GroupScreen(onCreateGroupClick = { currentScreen = Screen.Create })
