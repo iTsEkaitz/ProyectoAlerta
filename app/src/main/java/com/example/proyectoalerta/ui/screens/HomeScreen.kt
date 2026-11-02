@@ -44,6 +44,9 @@ fun HomeScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
+    // Registrar el tiempo exacto en que se compone la pantalla para filtrar toques fantasmas de apertura
+    val screenLoadTime = remember { System.currentTimeMillis() }
+
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -89,7 +92,12 @@ fun HomeScreen(
                     .pointerInput(Unit) {
                         detectTapGestures(
                             onPress = {
+                                // Protección contra falsos toques o propagación del gesto de apertura de la app desde el launcher
+                                if (System.currentTimeMillis() - screenLoadTime < 1000) {
+                                    return@detectTapGestures
+                                }
                                 if (isSending) return@detectTapGestures
+
                                 isHolding = true
                                 holdJob = scope.launch {
                                     delay(1.seconds)
