@@ -2,11 +2,13 @@ package com.example.proyectoalerta.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException
+import com.google.firebase.firestore.FirebaseFirestore
 
 /**
  * ViewModel encargado de la autenticación con Firebase.
@@ -17,7 +19,8 @@ import com.google.firebase.auth.FirebaseAuthWeakPasswordException
  * - No se implementa almacenamiento de credenciales en texto plano.
  */
 class AuthViewModel(
-    private val firebaseAuth: FirebaseAuth? = runCatching { FirebaseAuth.getInstance() }.getOrNull()
+    private val firebaseAuth: FirebaseAuth? = runCatching { FirebaseAuth.getInstance() }.getOrNull(),
+    private val firestore: FirebaseFirestore? = runCatching { FirebaseFirestore.getInstance() }.getOrNull(),
 ) : ViewModel() {
 
     fun login(
@@ -92,7 +95,18 @@ class AuthViewModel(
         auth.createUserWithEmailAndPassword(trimmedEmail, password)
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
-                    onSuccess()
+                    val uid = task.result?.user?.uid
+                    if (uid != null) {
+                        saveUserAndDefaultGroup(
+                            uid = uid,
+                            email = trimmedEmail,
+                            fullName = trimmedFullName,
+                            username = trimmedUsername,
+                            onComplete = onSuccess
+                        )
+                    } else {
+                        onSuccess()
+                    }
                 } else {
                     val errorMessage = when (task.exception) {
                         is FirebaseAuthUserCollisionException -> "El correo ya está registrado"
@@ -103,6 +117,48 @@ class AuthViewModel(
                     }
                     onError(errorMessage)
                 }
+            }
+    }
+
+    private fun saveUserAndDefaultGroup(
+        uid: String,
+        email: String,
+        fullName: String,
+        username: String,
+        onComplete: () -> Unit
+    ) {
+        val db = firestore ?: runCatching { FirebaseFirestore.getInstance() }.getOrNull()
+        if (db == null) {
+            onComplete()
+            return
+        }
+
+        val userData = hashMapOf(
+            "uid" to uid,
+            "email" to email,
+            "nombre" to fullName,
+            "username" to username,
+            "fechaRegistro" to Timestamp.now()
+        )
+
+        // Registrar perfil en la colección "usuarios" para poder buscarlo por correo
+        db.collection("usuarios").document(uid).set(userData)
+            .addOnCompleteListener {
+                // Crear grupo inicial para el usuario como creador
+                val defaultGroupCode = "FAM-${uid.take(4).uppercase()}"
+                val groupData = hashMapOf(
+                    "nombre" to "Familia $fullName",
+                    "codigo" to defaultGroupCode,
+                    "creadorId" to uid,
+                    "creadorNombre" to fullName,
+                    "miembros" to listOf(uid),
+                    "fechaCreacion" to Timestamp.now()
+                )
+
+                db.collection("grupos").add(groupData)
+                    .addOnCompleteListener {
+                        onComplete()
+                    }
             }
     }
 
