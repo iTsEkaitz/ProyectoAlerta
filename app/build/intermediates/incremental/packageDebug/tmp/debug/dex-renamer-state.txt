@@ -1,4 +1,4 @@
-#Mon Nov 02 11:46:20 GMT-03:00 2026
+#Mon Nov 02 12:49:35 GMT-03:00 2026
 base.0=C\:\\Users\\Lenovo\\AndroidStudioProjects\\ProyectoAlerta\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=C\:\\Users\\Lenovo\\AndroidStudioProjects\\ProyectoAlerta\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
 base.10=C\:\\Users\\Lenovo\\AndroidStudioProjects\\ProyectoAlerta\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes3.dex
