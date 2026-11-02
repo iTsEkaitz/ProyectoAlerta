@@ -50,6 +50,7 @@ fun AppNavigation(
     var activeHora by remember { mutableStateOf(incomingAlertHora ?: "") }
 
     var showLogoutDialog by remember { mutableStateOf(false) }
+    var lastHandledAlertId by remember { mutableStateOf("") }
     val context = LocalContext.current
 
     // Actualizar pantalla cuando cambia la pantalla inicial recibida por Intent o estado de autenticación
@@ -67,26 +68,29 @@ fun AppNavigation(
         }
     }
 
-    // Listener en tiempo real (Foreground) para interacción entre dispositivos
-    DisposableEffect(Unit) {
-        val listener = alertViewModel.listenForIncomingAlerts { id, emisor, hora ->
-            // Solo mostrar la pantalla de alerta si el usuario ya está logueado
-            // y en una pantalla principal (Home, History, Group, Config)
-            if (currentScreen in listOf(Screen.Home, Screen.History, Screen.Group, Screen.Config)) {
-                previousScreen = currentScreen
-                activeAlertaId = id
-                activeEmisor = emisor
-                activeHora = hora
-                currentScreen = Screen.Alert
-            } else {
-                // Si está en Login o Register, guardamos la alerta como pendiente
-                // pero NO navegamos. Se podría mostrar después del login.
-                // Por ahora, simplemente la ignoramos para no romper el flujo.
-                println("Alerta recibida en pantalla $currentScreen. Ignorada hasta login.")
+    // Vigilante Global en tiempo real (Foreground Watcher) para interceptar alertas del grupo activo
+    DisposableEffect(GroupSession.selectedGroupId) {
+        val currentGroup = GroupSession.selectedGroupId
+        if (currentGroup.isNotEmpty()) {
+            val listener = alertViewModel.listenForIncomingAlerts(grupoId = currentGroup) { id, emisor, hora ->
+                // Evitar duplicados comprobando que no sea la misma alerta ya manejada
+                if (id != lastHandledAlertId) {
+                    lastHandledAlertId = id
+                    // Solo saltar a AlertScreen si está en pantallas principales de navegación
+                    if (currentScreen in listOf(Screen.Home, Screen.History, Screen.Group, Screen.Config)) {
+                        previousScreen = currentScreen
+                        activeAlertaId = id
+                        activeEmisor = emisor
+                        activeHora = hora
+                        currentScreen = Screen.Alert
+                    }
+                }
             }
-        }
-        onDispose {
-            listener?.remove()
+            onDispose {
+                listener?.remove()
+            }
+        } else {
+            onDispose {}
         }
     }
 
