@@ -16,6 +16,9 @@ import androidx.core.content.ContextCompat
 import com.example.proyectoalerta.navigation.AppNavigation
 import com.example.proyectoalerta.navigation.Screen
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.SetOptions
+import com.google.firebase.messaging.FirebaseMessaging
 
 class MainActivity : ComponentActivity() {
 
@@ -28,6 +31,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         requestNotificationPermission()
+        fetchAndSaveFcmToken()
         handleIntent(intent)
 
         setContent {
@@ -62,6 +66,25 @@ class MainActivity : ComponentActivity() {
             alertHora = intent.getStringExtra("hora") ?: ""
         } else if (intent?.hasExtra("navigate_to") == true) {
             targetScreen = getInitialScreen()
+        }
+    }
+
+    private fun fetchAndSaveFcmToken() {
+        val currentUser = FirebaseAuth.getInstance().currentUser
+        if (currentUser != null) {
+            FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    val token = task.result
+                    FirebaseFirestore.getInstance().collection("usuarios")
+                        .document(currentUser.uid)
+                        .update("fcmToken", token)
+                        .addOnFailureListener {
+                            FirebaseFirestore.getInstance().collection("usuarios")
+                                .document(currentUser.uid)
+                                .set(mapOf("fcmToken" to token), SetOptions.merge())
+                        }
+                }
+            }
         }
     }
 

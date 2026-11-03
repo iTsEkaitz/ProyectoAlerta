@@ -1,16 +1,19 @@
 package com.example.proyectoalerta.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -19,7 +22,9 @@ import com.example.proyectoalerta.ui.components.Header
 import com.example.proyectoalerta.ui.theme.GreenOk
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
+import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
 import com.google.firebase.Timestamp
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import java.text.SimpleDateFormat
 import java.util.*
@@ -44,9 +49,12 @@ fun formatTimestamp(timestamp: Timestamp?): String {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HistoryScreen() {
+fun HistoryScreen(
+    alertViewModel: AlertViewModel = remember { AlertViewModel() }
+) {
     val db = FirebaseFirestore.getInstance()
     val selectedGroupId = GroupSession.selectedGroupId
+    val context = LocalContext.current
 
     var alerts by remember { mutableStateOf<List<AlertItem>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
@@ -170,6 +178,8 @@ fun HistoryScreen() {
     if (selectedAlertForDetails != null) {
         val alert = selectedAlertForDetails!!
         val isConfirmed = alert.estado.lowercase() == "confirmada"
+        val isPending = alert.estado.lowercase() == "pendiente"
+        var isConfirming by remember { mutableStateOf(false) }
 
         ModalBottomSheet(
             onDismissRequest = { selectedAlertForDetails = null }
@@ -231,6 +241,45 @@ fun HistoryScreen() {
                     }
                 } else {
                     Text("Ningún miembro ha confirmado la recepción de esta alerta todavía.", color = TextGray, fontSize = 12.sp)
+                }
+
+                // Botón grande de confirmar recepción si está pendiente
+                if (isPending) {
+                    Spacer(modifier = Modifier.height(24.dp))
+                    Button(
+                        onClick = {
+                            isConfirming = true
+                            alertViewModel.confirmAlert(
+                                alertaId = alert.id,
+                                onSuccess = {
+                                    isConfirming = false
+                                    Toast.makeText(context, "Recepción confirmada con éxito", Toast.LENGTH_SHORT).show()
+                                    val currentUser = FirebaseAuth.getInstance().currentUser
+                                    selectedAlertForDetails = alert.copy(
+                                        estado = "confirmada",
+                                        confirmadoPor = currentUser?.uid,
+                                        horaConfirmacion = Timestamp.now()
+                                    )
+                                },
+                                onError = { err ->
+                                    isConfirming = false
+                                    Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
+                                }
+                            )
+                        },
+                        enabled = !isConfirming,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = PanicRed),
+                        shape = RoundedCornerShape(50)
+                    ) {
+                        if (isConfirming) {
+                            CircularProgressIndicator(color = Color.White, modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                        } else {
+                            Text("Confirmar recepción", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        }
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(32.dp))

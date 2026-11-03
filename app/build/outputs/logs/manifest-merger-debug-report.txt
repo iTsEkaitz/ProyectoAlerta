@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:2:1-40:12
-INJECTED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:2:1-40:12
-INJECTED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:2:1-40:12
-INJECTED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:2:1-40:12
+ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:2:1-50:12
+INJECTED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:2:1-50:12
+INJECTED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:2:1-50:12
+INJECTED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:2:1-50:12
 MERGED from [com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:17:1-75:12
 MERGED from [com.google.firebase:firebase-firestore:25.1.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:2:1-26:12
 MERGED from [com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:17:1-66:12
@@ -128,8 +128,8 @@ ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\And
 	android:name
 		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:6:22-63
 application
-ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:8:5-38:19
-INJECTED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:8:5-38:19
+ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:8:5-48:19
+INJECTED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:8:5-48:19
 MERGED from [com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:28:5-73:19
 MERGED from [com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:28:5-73:19
 MERGED from [com.google.firebase:firebase-firestore:25.1.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:13:5-24:19
@@ -213,41 +213,47 @@ MERGED from [com.google.android.play:core-common:2.0.3] C:\Users\Lenovo\.gradle\
 	android:dataExtractionRules
 		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:10:9-65
 activity#com.example.proyectoalerta.MainActivity
-ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:17:9-29:20
+ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:18:9-31:20
 	android:label
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:20:13-45
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:21:13-45
 	android:launchMode
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:21:13-43
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:22:13-43
 	android:windowSoftInputMode
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:23:13-55
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:24:13-55
 	android:exported
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:19:13-36
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:20:13-36
 	android:theme
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:22:13-56
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:23:13-56
 	android:name
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:18:13-41
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:19:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:24:13-28:29
+ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:27:13-30:29
 action#android.intent.action.MAIN
-ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:25:17-69
+ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:28:17-69
 	android:name
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:25:25-66
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:28:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:27:17-77
+ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:29:17-77
 	android:name
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:27:27-74
-service#com.example.proyectoalerta.services.AlertFirebaseMessagingService
-ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:31:9-37:19
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:29:27-74
+service#com.example.proyectoalerta.services.MyFirebaseMessagingService
+ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:33:9-39:19
 	android:exported
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:33:13-37
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:35:13-37
 	android:name
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:32:13-67
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:34:13-64
 intent-filter#action:name:com.google.firebase.MESSAGING_EVENT
-ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:34:13-36:29
+ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:36:13-38:29
 action#com.google.firebase.MESSAGING_EVENT
-ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:35:17-78
+ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:37:17-78
 	android:name
-		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:35:25-75
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:37:25-75
+service#com.example.proyectoalerta.services.AlertFirebaseMessagingService
+ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:41:9-47:19
+	android:exported
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:43:13-37
+	android:name
+		ADDED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:42:13-67
 uses-sdk
 INJECTED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml

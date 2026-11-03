@@ -1,6 +1,7 @@
 package com.example.proyectoalerta.ui.screens
 
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -10,6 +11,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -28,6 +30,7 @@ import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldPath
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 
 object GroupSession {
@@ -52,9 +55,13 @@ fun GroupScreen(onCreateGroupClick: () -> Unit) {
 
     var groups by remember { mutableStateOf<List<GroupItem>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
+    var actionLoading by remember { mutableStateOf(false) }
     var memberNames by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
 
-    // Cargar grupos del usuario actual
+    var showLeaveDialog by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
+
+    // Cargar grupos del usuario actual (LÓGICA ORIGINAL INTACTA)
     LaunchedEffect(currentUid) {
         if (currentUid.isNotEmpty()) {
             db.collection("groups")
@@ -171,6 +178,44 @@ fun GroupScreen(onCreateGroupClick: () -> Unit) {
                 }
             }
 
+            // Botón según rol (Salir del grupo / Eliminar grupo)
+            activeGroup?.let { g ->
+                val isCreator = g.creadorId == currentUid
+
+                Spacer(modifier = Modifier.height(8.dp))
+                if (isCreator) {
+                    OutlinedButton(
+                        onClick = { showDeleteDialog = true },
+                        modifier = Modifier.fillMaxWidth().height(50.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = PanicRed),
+                        border = BorderStroke(1.dp, PanicRed),
+                        shape = RoundedCornerShape(50),
+                        enabled = !actionLoading
+                    ) {
+                        if (actionLoading) {
+                            CircularProgressIndicator(modifier = Modifier.size(24.dp), color = PanicRed)
+                        } else {
+                            Icon(Icons.Default.Delete, contentDescription = null, tint = PanicRed)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("Eliminar grupo", fontWeight = FontWeight.Bold, color = PanicRed)
+                        }
+                    }
+                } else {
+                    TextButton(
+                        onClick = { showLeaveDialog = true },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !actionLoading
+                    ) {
+                        if (actionLoading) {
+                            CircularProgressIndicator(modifier = Modifier.size(20.dp), color = PanicRed)
+                        } else {
+                            Text("Salir del grupo", color = PanicRed, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
             Button(
                 onClick = {
                     activeGroup?.let { g ->
@@ -187,5 +232,95 @@ fun GroupScreen(onCreateGroupClick: () -> Unit) {
                 Text("Crear o unirse a otro grupo", color = TextGray, fontSize = 12.sp)
             }
         }
+    }
+
+    // Diálogo de confirmación: Salir del grupo
+    if (showLeaveDialog && activeGroup != null) {
+        AlertDialog(
+            onDismissRequest = { showLeaveDialog = false },
+            title = { Text("Salir del grupo") },
+            text = { Text("¿Estás seguro que deseas salir de ${activeGroup.nombreGrupo}?") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showLeaveDialog = false
+                        actionLoading = true
+                        db.collection("groups").document(activeGroup.id)
+                            .update("members", FieldValue.arrayRemove(currentUid))
+                            .addOnSuccessListener {
+                                db.collection("usuarios").document(currentUid)
+                                    .update("misGrupos", FieldValue.arrayRemove(activeGroup.id))
+                                    .addOnCompleteListener {
+                                        Toast.makeText(context, "Has salido del grupo", Toast.LENGTH_SHORT).show()
+                                        groups = groups.filter { it.id != activeGroup.id }
+                                        if (groups.isNotEmpty()) {
+                                            GroupSession.selectedGroupId = groups[0].id
+                                            GroupSession.selectedGroupName = groups[0].nombreGrupo
+                                            GroupSession.selectedGroupCode = groups[0].codigo
+                                        } else {
+                                            GroupSession.selectedGroupId = ""
+                                        }
+                                        actionLoading = false
+                                    }
+                            }
+                            .addOnFailureListener { e ->
+                                Toast.makeText(context, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                                actionLoading = false
+                            }
+                    },
+                    colors = ButtonDefaults.textButtonColors(contentColor = PanicRed)
+                ) {
+                    Text("Salir", fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showLeaveDialog = false }) {
+                    Text("Cancelar")
+                }
+            }
+        )
+    }
+
+    // Diálogo de advertencia: Eliminar grupo
+    if (showDeleteDialog && activeGroup != null) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDialog = false },
+            title = { Text("Eliminar grupo") },
+            text = { Text("Esta acción eliminará el grupo para TODOS los miembros y no se puede deshacer. ¿Continuar?") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDeleteDialog = false
+                        actionLoading = true
+                        db.collection("groups").document(activeGroup.id)
+                            .delete()
+                            .addOnSuccessListener {
+                                Toast.makeText(context, "Grupo eliminado", Toast.LENGTH_SHORT).show()
+                                groups = groups.filter { it.id != activeGroup.id }
+                                if (groups.isNotEmpty()) {
+                                    GroupSession.selectedGroupId = groups[0].id
+                                    GroupSession.selectedGroupName = groups[0].nombreGrupo
+                                    GroupSession.selectedGroupCode = groups[0].codigo
+                                } else {
+                                    GroupSession.selectedGroupId = ""
+                                }
+                                actionLoading = false
+                            }
+                            .addOnFailureListener { e ->
+                                Toast.makeText(context, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                                actionLoading = false
+                            }
+                    },
+                    colors = ButtonDefaults.textButtonColors(contentColor = PanicRed)
+                ) {
+                    Text("Eliminar", fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteDialog = false }) {
+                    Text("Cancelar")
+                }
+            }
+        )
     }
 }
