@@ -126,7 +126,7 @@ fun AppNavigation(
                     onSave = { currentScreen = Screen.Login }
                 )
                 Screen.Recover -> RecoverScreen(onBack = { currentScreen = Screen.Login })
-                Screen.Home -> HomeScreen()
+                Screen.Home -> HomeScreen(connectionViewModel = connectionViewModel)
                 Screen.Alert -> AlertScreen(
                     alertaId = activeAlertaId,
                     emisorNombre = activeEmisor,

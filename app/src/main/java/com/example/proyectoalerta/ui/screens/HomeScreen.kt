@@ -27,6 +27,7 @@ import com.example.proyectoalerta.ui.theme.GreenOk
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
 import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
+import com.example.proyectoalerta.ui.viewmodel.ConnectionViewModel
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.Job
@@ -36,8 +37,11 @@ import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun HomeScreen(
+    connectionViewModel: ConnectionViewModel,
     alertViewModel: AlertViewModel = remember { AlertViewModel() },
 ) {
+    val ble = connectionViewModel.ble
+
     var isHolding by remember { mutableStateOf(false) }
     var isSending by remember { mutableStateOf(false) }
     var holdJob by remember { mutableStateOf<Job?>(null) }
@@ -117,6 +121,12 @@ fun HomeScreen(
             Header("Alerta de Pánico")
             Text("Hola, $userName", fontSize = 28.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.Start))
             Text("${GroupSession.selectedGroupName} · $activeMembersCount miembros", color = TextGray, fontSize = 12.sp, modifier = Modifier.align(Alignment.Start))
+            Text(
+                text = if (ble.estado == com.example.proyectoalerta.data.EstadoBle.LISTO) "🟢 Arduino Conectado" else "🔴 Arduino Desconectado",
+                color = if (ble.estado == com.example.proyectoalerta.data.EstadoBle.LISTO) GreenOk else PanicRed,
+                fontSize = 10.sp,
+                modifier = Modifier.align(Alignment.Start)
+            )
             Spacer(modifier = Modifier.height(24.dp))
 
             Row(
