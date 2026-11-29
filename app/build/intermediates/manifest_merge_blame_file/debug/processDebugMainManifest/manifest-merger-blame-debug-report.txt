@@ -11,518 +11,528 @@
 9        android:targetSdkVersion="37" />
 9-->INJECTED
 10
-11    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-11-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:5:5-77
-11-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:5:22-74
-12    <uses-permission android:name="android.permission.VIBRATE" />
-12-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:6:5-66
-12-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:6:22-63
-13    <uses-permission android:name="android.permission.INTERNET" />
-13-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:25:5-67
-13-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:25:22-64
-14    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-14-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:26:5-79
-14-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:26:22-76
-15    <uses-permission android:name="android.permission.WAKE_LOCK" /> <!-- Required by older versions of Google Play services to create IID tokens -->
-15-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:24:5-68
-15-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:24:22-65
-16    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
-16-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:26:5-82
-16-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:26:22-79
-17    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
-17-->[com.google.android.recaptcha:recaptcha:18.5.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\c977939370d5fed7076b5135641940eb\transformed\recaptcha-18.5.1\AndroidManifest.xml:9:5-98
-17-->[com.google.android.recaptcha:recaptcha:18.5.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\c977939370d5fed7076b5135641940eb\transformed\recaptcha-18.5.1\AndroidManifest.xml:9:22-95
-18
-19    <permission
-19-->[androidx.core:core:1.16.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:22:5-24:47
-20        android:name="com.example.proyectoalerta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-20-->[androidx.core:core:1.16.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:23:9-81
-21        android:protectionLevel="signature" />
-21-->[androidx.core:core:1.16.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:24:9-44
-22
-23    <uses-permission android:name="com.example.proyectoalerta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-23-->[androidx.core:core:1.16.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:26:5-97
-23-->[androidx.core:core:1.16.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:26:22-94
-24
-25    <application
-25-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:8:5-48:19
-26        android:allowBackup="false"
-26-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:9:9-36
-27        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-27-->[androidx.core:core:1.16.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
-28        android:dataExtractionRules="@xml/data_extraction_rules"
-28-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:10:9-65
-29        android:debuggable="true"
-30        android:extractNativeLibs="false"
-30-->INJECTED
-31        android:fullBackupContent="@xml/backup_rules"
-31-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:11:9-54
-32        android:icon="@mipmap/ic_launcher"
-32-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:12:9-43
-33        android:label="@string/app_name"
-33-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:13:9-41
-34        android:roundIcon="@mipmap/ic_launcher_round"
-34-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:14:9-54
-35        android:supportsRtl="true"
-35-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:15:9-35
-36        android:testOnly="true"
-37        android:theme="@style/Theme.ProyectoAlerta" >
-37-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:16:9-52
-38        <activity
-38-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:18:9-31:20
-39            android:name="com.example.proyectoalerta.MainActivity"
-39-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:19:13-41
-40            android:exported="true"
-40-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:20:13-36
-41            android:label="@string/app_name"
-41-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:21:13-45
-42            android:launchMode="singleTop"
-42-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:22:13-43
-43            android:theme="@style/Theme.ProyectoAlerta"
-43-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:23:13-56
-44            android:windowSoftInputMode="adjustResize" >
-44-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:24:13-55
-45
-46            <!-- AQUÍ ESTABA EL ERROR: category.LAUNCHER en vez de action.MAIN -->
-47            <intent-filter>
-47-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:27:13-30:29
-48                <action android:name="android.intent.action.MAIN" />
-48-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:28:17-69
-48-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:28:25-66
-49
-50                <category android:name="android.intent.category.LAUNCHER" />
-50-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:29:17-77
-50-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:29:27-74
-51            </intent-filter>
-52        </activity>
-53
-54        <service
-54-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:33:9-39:19
-55            android:name="com.example.proyectoalerta.services.MyFirebaseMessagingService"
-55-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:34:13-64
-56            android:exported="false" >
-56-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:35:13-37
-57            <intent-filter>
-57-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:36:13-38:29
-58                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-58-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:37:17-78
-58-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:37:25-75
-59            </intent-filter>
-60        </service>
-61        <service
-61-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:41:9-47:19
-62            android:name="com.example.proyectoalerta.services.AlertFirebaseMessagingService"
-62-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:42:13-67
-63            android:exported="false" >
-63-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:43:13-37
-64            <intent-filter>
-64-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:36:13-38:29
-65                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-65-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:37:17-78
-65-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:37:25-75
-66            </intent-filter>
-67        </service>
-68
-69        <activity
-69-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:29:9-46:20
-70            android:name="com.google.firebase.auth.internal.GenericIdpActivity"
-70-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:30:13-80
-71            android:excludeFromRecents="true"
-71-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:31:13-46
-72            android:exported="true"
-72-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:32:13-36
-73            android:launchMode="singleTask"
-73-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:33:13-44
-74            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-74-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:34:13-72
-75            <intent-filter>
-75-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:35:13-45:29
-76                <action android:name="android.intent.action.VIEW" />
-76-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:36:17-69
-76-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:36:25-66
-77
-78                <category android:name="android.intent.category.DEFAULT" />
-78-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:38:17-76
-78-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:38:27-73
-79                <category android:name="android.intent.category.BROWSABLE" />
-79-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:39:17-78
-79-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:39:27-75
-80
-81                <data
-81-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:41:17-44:51
-82                    android:host="firebase.auth"
-82-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:42:21-49
-83                    android:path="/"
-83-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:43:21-37
-84                    android:scheme="genericidp" />
-84-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:44:21-48
-85            </intent-filter>
-86        </activity>
-87        <activity
-87-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:47:9-64:20
-88            android:name="com.google.firebase.auth.internal.RecaptchaActivity"
-88-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:48:13-79
-89            android:excludeFromRecents="true"
-89-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:49:13-46
-90            android:exported="true"
-90-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:50:13-36
-91            android:launchMode="singleTask"
-91-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:51:13-44
-92            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-92-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:52:13-72
-93            <intent-filter>
-93-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:53:13-63:29
-94                <action android:name="android.intent.action.VIEW" />
-94-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:36:17-69
-94-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:36:25-66
-95
-96                <category android:name="android.intent.category.DEFAULT" />
-96-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:38:17-76
-96-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:38:27-73
-97                <category android:name="android.intent.category.BROWSABLE" />
-97-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:39:17-78
-97-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:39:27-75
-98
-99                <data
-99-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:41:17-44:51
-100                    android:host="firebase.auth"
-100-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:42:21-49
-101                    android:path="/"
-101-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:43:21-37
-102                    android:scheme="recaptcha" />
-102-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:44:21-48
-103            </intent-filter>
-104        </activity>
-105
-106        <service
-106-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:66:9-72:19
-107            android:name="com.google.firebase.components.ComponentDiscoveryService"
-107-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:67:13-84
-108            android:directBootAware="true"
-108-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:32:13-43
-109            android:exported="false" >
-109-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:68:13-37
-110            <meta-data
-110-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:69:13-71:85
-111                android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
-111-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:70:17-109
-112                android:value="com.google.firebase.components.ComponentRegistrar" />
-112-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:71:17-82
-113            <meta-data
-113-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:17:13-19:85
-114                android:name="com.google.firebase.components:com.google.firebase.firestore.FirebaseFirestoreKtxRegistrar"
-114-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:18:17-122
-115                android:value="com.google.firebase.components.ComponentRegistrar" />
-115-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:19:17-82
-116            <meta-data
-116-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:20:13-22:85
-117                android:name="com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar"
-117-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:21:17-111
-118                android:value="com.google.firebase.components.ComponentRegistrar" />
-118-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:22:17-82
-119            <meta-data
-119-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:57:13-59:85
-120                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar"
-120-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:58:17-122
-121                android:value="com.google.firebase.components.ComponentRegistrar" />
-121-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:59:17-82
-122            <meta-data
-122-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:60:13-62:85
-123                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
-123-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:61:17-119
-124                android:value="com.google.firebase.components.ComponentRegistrar" />
-124-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:62:17-82
-125            <meta-data
-125-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:15:13-17:85
-126                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
-126-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:16:17-130
-127                android:value="com.google.firebase.components.ComponentRegistrar" />
-127-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:17:17-82
-128            <meta-data
-128-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:18:13-20:85
-129                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
-129-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:19:17-127
-130                android:value="com.google.firebase.components.ComponentRegistrar" />
-130-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:20:17-82
-131            <meta-data
-131-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\302b0c58dbcd55df83e0d445a36b664d\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:12:13-14:85
-132                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
-132-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\302b0c58dbcd55df83e0d445a36b664d\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:13:17-116
-133                android:value="com.google.firebase.components.ComponentRegistrar" />
-133-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\302b0c58dbcd55df83e0d445a36b664d\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:14:17-82
-134            <meta-data
-134-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:35:13-37:85
-135                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
-135-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:36:17-109
-136                android:value="com.google.firebase.components.ComponentRegistrar" />
-136-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:37:17-82
-137            <meta-data
-137-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f63f0af65b7b7013f3ffa56504fef31e\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:25:13-27:85
-138                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
-138-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f63f0af65b7b7013f3ffa56504fef31e\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:26:17-115
-139                android:value="com.google.firebase.components.ComponentRegistrar" />
-139-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f63f0af65b7b7013f3ffa56504fef31e\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:27:17-82
-140        </service>
-141
-142        <receiver
-142-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:29:9-40:20
-143            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
-143-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:30:13-78
-144            android:exported="true"
-144-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:31:13-36
-145            android:permission="com.google.android.c2dm.permission.SEND" >
-145-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:32:13-73
-146            <intent-filter>
-146-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:33:13-35:29
-147                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
-147-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:34:17-81
-147-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:34:25-78
-148            </intent-filter>
-149
-150            <meta-data
-150-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:37:13-39:40
-151                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
-151-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:38:17-92
-152                android:value="true" />
-152-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:39:17-37
-153        </receiver>
-154        <!--
-155             FirebaseMessagingService performs security checks at runtime,
-156             but set to not exported to explicitly avoid allowing another app to call it.
-157        -->
-158        <service
-158-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:46:9-53:19
-159            android:name="com.google.firebase.messaging.FirebaseMessagingService"
-159-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:47:13-82
-160            android:directBootAware="true"
-160-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:48:13-43
-161            android:exported="false" >
-161-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:49:13-37
-162            <intent-filter android:priority="-500" >
-162-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:36:13-38:29
-163                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-163-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:37:17-78
-163-->C:\Users\Lenovo\AndroidStudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:37:25-75
-164            </intent-filter>
-165        </service>
-166
-167        <activity
-167-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb8574abfa1cf37068b6431eb8f14c3b\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
-168            android:name="androidx.compose.ui.tooling.PreviewActivity"
-168-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb8574abfa1cf37068b6431eb8f14c3b\transformed\ui-tooling\AndroidManifest.xml:24:13-71
-169            android:exported="true" />
-169-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb8574abfa1cf37068b6431eb8f14c3b\transformed\ui-tooling\AndroidManifest.xml:25:13-36
-170        <activity
-170-->[androidx.compose.ui:ui-test-manifest:1.10.4] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\280dfb0e132a40693e8c1e9709757c9d\transformed\ui-test-manifest-1.10.4\AndroidManifest.xml:23:9-26:79
-171            android:name="androidx.activity.ComponentActivity"
-171-->[androidx.compose.ui:ui-test-manifest:1.10.4] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\280dfb0e132a40693e8c1e9709757c9d\transformed\ui-test-manifest-1.10.4\AndroidManifest.xml:24:13-63
-172            android:exported="true"
-172-->[androidx.compose.ui:ui-test-manifest:1.10.4] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\280dfb0e132a40693e8c1e9709757c9d\transformed\ui-test-manifest-1.10.4\AndroidManifest.xml:25:13-36
-173            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
-173-->[androidx.compose.ui:ui-test-manifest:1.10.4] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\280dfb0e132a40693e8c1e9709757c9d\transformed\ui-test-manifest-1.10.4\AndroidManifest.xml:26:13-76
-174
-175        <service
-175-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:24:9-32:19
-176            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
-176-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:25:13-94
-177            android:enabled="true"
-177-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:26:13-35
-178            android:exported="false" >
-178-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:27:13-37
-179            <meta-data
-179-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:29:13-31:104
-180                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
-180-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:30:17-76
-181                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
-181-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:31:17-101
-182        </service>
-183
-184        <activity
-184-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:34:9-41:20
-185            android:name="androidx.credentials.playservices.HiddenActivity"
-185-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:35:13-76
-186            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
-186-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:36:13-87
-187            android:enabled="true"
-187-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:37:13-35
-188            android:exported="false"
-188-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:38:13-37
-189            android:fitsSystemWindows="true"
-189-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:39:13-45
-190            android:theme="@style/Theme.Hidden" >
-190-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:40:13-48
-191        </activity>
-192        <activity
-192-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:23:9-27:75
-193            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
-193-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:24:13-93
-194            android:excludeFromRecents="true"
-194-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:25:13-46
-195            android:exported="false"
-195-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:26:13-37
-196            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-196-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:27:13-72
-197        <!--
-198            Service handling Google Sign-In user revocation. For apps that do not integrate with
-199            Google Sign-In, this service will never be started.
-200        -->
-201        <service
-201-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:33:9-37:51
-202            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
-202-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:34:13-89
-203            android:exported="true"
-203-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:35:13-36
-204            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
-204-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:36:13-107
-205            android:visibleToInstantApps="true" />
-205-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:37:13-48
-206
-207        <provider
-207-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:23:9-28:39
-208            android:name="com.google.firebase.provider.FirebaseInitProvider"
-208-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:24:13-77
-209            android:authorities="com.example.proyectoalerta.firebaseinitprovider"
-209-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:25:13-72
-210            android:directBootAware="true"
-210-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:26:13-43
-211            android:exported="false"
-211-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:27:13-37
-212            android:initOrder="100" />
-212-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:28:13-36
-213
-214        <activity
-214-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\8f7301205055ff69cb1294408602a45a\transformed\play-services-base-18.0.1\AndroidManifest.xml:20:9-22:45
-215            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-215-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\8f7301205055ff69cb1294408602a45a\transformed\play-services-base-18.0.1\AndroidManifest.xml:20:19-85
+11    <!-- Permisos de Notificaciones -->
+12    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+12-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:6:5-77
+12-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:6:22-74
+13    <uses-permission android:name="android.permission.VIBRATE" />
+13-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:7:5-66
+13-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:7:22-63
+14
+15    <!-- Permisos para Bluetooth BLE -->
+16    <uses-feature
+16-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:10:5-90
+17        android:name="android.hardware.bluetooth_le"
+17-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:10:19-63
+18        android:required="true" />
+18-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:10:64-87
+19
+20    <uses-permission
+20-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:11:5-13:31
+21        android:name="android.permission.BLUETOOTH_SCAN"
+21-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:11:22-70
+22        android:usesPermissionFlags="neverForLocation" />
+22-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:12:9-55
+23    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+23-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:14:5-76
+23-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:14:22-73
+24    <!-- Permisos de ubicación necesarios para que el Bluetooth funcione en Android antiguo -->
+25    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+25-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:16:5-79
+25-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:16:22-76
+26    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+26-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:17:5-81
+26-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:17:22-78
+27    <uses-permission android:name="android.permission.INTERNET" />
+27-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:25:5-67
+27-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:25:22-64
+28    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+28-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:26:5-79
+28-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:26:22-76
+29    <uses-permission android:name="android.permission.WAKE_LOCK" /> <!-- Required by older versions of Google Play services to create IID tokens -->
+29-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:24:5-68
+29-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:24:22-65
+30    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+30-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:26:5-82
+30-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:26:22-79
+31    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+31-->[com.google.android.recaptcha:recaptcha:18.5.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\c977939370d5fed7076b5135641940eb\transformed\recaptcha-18.5.1\AndroidManifest.xml:9:5-98
+31-->[com.google.android.recaptcha:recaptcha:18.5.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\c977939370d5fed7076b5135641940eb\transformed\recaptcha-18.5.1\AndroidManifest.xml:9:22-95
+32
+33    <permission
+33-->[androidx.core:core:1.16.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:22:5-24:47
+34        android:name="com.example.proyectoalerta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+34-->[androidx.core:core:1.16.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:23:9-81
+35        android:protectionLevel="signature" />
+35-->[androidx.core:core:1.16.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:24:9-44
+36
+37    <uses-permission android:name="com.example.proyectoalerta.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+37-->[androidx.core:core:1.16.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:26:5-97
+37-->[androidx.core:core:1.16.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:26:22-94
+38
+39    <application
+39-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:19:5-49:19
+40        android:allowBackup="false"
+40-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:20:9-36
+41        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+41-->[androidx.core:core:1.16.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\31d0ebd0814fabc627317f1e2c8f397d\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
+42        android:dataExtractionRules="@xml/data_extraction_rules"
+42-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:21:9-65
+43        android:debuggable="true"
+44        android:extractNativeLibs="false"
+44-->INJECTED
+45        android:fullBackupContent="@xml/backup_rules"
+45-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:22:9-54
+46        android:icon="@mipmap/ic_launcher"
+46-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:23:9-43
+47        android:label="@string/app_name"
+47-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:24:9-41
+48        android:roundIcon="@mipmap/ic_launcher_round"
+48-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:25:9-54
+49        android:supportsRtl="true"
+49-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:26:9-35
+50        android:testOnly="true"
+51        android:theme="@style/Theme.ProyectoAlerta" >
+51-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:27:9-52
+52        <activity
+52-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:29:9-39:20
+53            android:name="com.example.proyectoalerta.MainActivity"
+53-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:30:13-41
+54            android:exported="true"
+54-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:31:13-36
+55            android:launchMode="singleTop"
+55-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:32:13-43
+56            android:theme="@style/Theme.ProyectoAlerta"
+56-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:33:13-56
+57            android:windowSoftInputMode="adjustResize" >
+57-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:34:13-55
+58            <intent-filter>
+58-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:35:13-38:29
+59                <action android:name="android.intent.action.MAIN" />
+59-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:36:17-69
+59-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:36:25-66
+60
+61                <category android:name="android.intent.category.LAUNCHER" />
+61-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:37:17-77
+61-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:37:27-74
+62            </intent-filter>
+63        </activity>
+64
+65        <!-- Servicio de Notificaciones de Alerta -->
+66        <service
+66-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:42:9-48:19
+67            android:name="com.example.proyectoalerta.services.AlertFirebaseMessagingService"
+67-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:43:13-67
+68            android:exported="false" >
+68-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:44:13-37
+69            <intent-filter>
+69-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:45:13-47:29
+70                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+70-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:46:17-78
+70-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:46:25-75
+71            </intent-filter>
+72        </service>
+73
+74        <activity
+74-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:29:9-46:20
+75            android:name="com.google.firebase.auth.internal.GenericIdpActivity"
+75-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:30:13-80
+76            android:excludeFromRecents="true"
+76-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:31:13-46
+77            android:exported="true"
+77-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:32:13-36
+78            android:launchMode="singleTask"
+78-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:33:13-44
+79            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+79-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:34:13-72
+80            <intent-filter>
+80-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:35:13-45:29
+81                <action android:name="android.intent.action.VIEW" />
+81-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:36:17-69
+81-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:36:25-66
+82
+83                <category android:name="android.intent.category.DEFAULT" />
+83-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:38:17-76
+83-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:38:27-73
+84                <category android:name="android.intent.category.BROWSABLE" />
+84-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:39:17-78
+84-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:39:27-75
+85
+86                <data
+86-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:41:17-44:51
+87                    android:host="firebase.auth"
+87-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:42:21-49
+88                    android:path="/"
+88-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:43:21-37
+89                    android:scheme="genericidp" />
+89-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:44:21-48
+90            </intent-filter>
+91        </activity>
+92        <activity
+92-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:47:9-64:20
+93            android:name="com.google.firebase.auth.internal.RecaptchaActivity"
+93-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:48:13-79
+94            android:excludeFromRecents="true"
+94-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:49:13-46
+95            android:exported="true"
+95-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:50:13-36
+96            android:launchMode="singleTask"
+96-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:51:13-44
+97            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+97-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:52:13-72
+98            <intent-filter>
+98-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:53:13-63:29
+99                <action android:name="android.intent.action.VIEW" />
+99-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:36:17-69
+99-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:36:25-66
+100
+101                <category android:name="android.intent.category.DEFAULT" />
+101-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:38:17-76
+101-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:38:27-73
+102                <category android:name="android.intent.category.BROWSABLE" />
+102-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:39:17-78
+102-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:39:27-75
+103
+104                <data
+104-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:41:17-44:51
+105                    android:host="firebase.auth"
+105-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:42:21-49
+106                    android:path="/"
+106-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:43:21-37
+107                    android:scheme="recaptcha" />
+107-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:44:21-48
+108            </intent-filter>
+109        </activity>
+110
+111        <service
+111-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:66:9-72:19
+112            android:name="com.google.firebase.components.ComponentDiscoveryService"
+112-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:67:13-84
+113            android:directBootAware="true"
+113-->[com.google.firebase:firebase-common:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:32:13-43
+114            android:exported="false" >
+114-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:68:13-37
+115            <meta-data
+115-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:69:13-71:85
+116                android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
+116-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:70:17-109
+117                android:value="com.google.firebase.components.ComponentRegistrar" />
+117-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\4dd80b00a72ab92cb8cd4a25bca44b39\transformed\firebase-auth-23.1.0\AndroidManifest.xml:71:17-82
+118            <meta-data
+118-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:17:13-19:85
+119                android:name="com.google.firebase.components:com.google.firebase.firestore.FirebaseFirestoreKtxRegistrar"
+119-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:18:17-122
+120                android:value="com.google.firebase.components.ComponentRegistrar" />
+120-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:19:17-82
+121            <meta-data
+121-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:20:13-22:85
+122                android:name="com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar"
+122-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:21:17-111
+123                android:value="com.google.firebase.components.ComponentRegistrar" />
+123-->[com.google.firebase:firebase-firestore:25.1.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\3991b109a58b0b66cd3c298eaadf9a33\transformed\firebase-firestore-25.1.1\AndroidManifest.xml:22:17-82
+124            <meta-data
+124-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:57:13-59:85
+125                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar"
+125-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:58:17-122
+126                android:value="com.google.firebase.components.ComponentRegistrar" />
+126-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:59:17-82
+127            <meta-data
+127-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:60:13-62:85
+128                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+128-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:61:17-119
+129                android:value="com.google.firebase.components.ComponentRegistrar" />
+129-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:62:17-82
+130            <meta-data
+130-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:15:13-17:85
+131                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
+131-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:16:17-130
+132                android:value="com.google.firebase.components.ComponentRegistrar" />
+132-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:17:17-82
+133            <meta-data
+133-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:18:13-20:85
+134                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+134-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:19:17-127
+135                android:value="com.google.firebase.components.ComponentRegistrar" />
+135-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\0a09aedef50f574a47cf28075d6ce6ce\transformed\firebase-installations-18.0.0\AndroidManifest.xml:20:17-82
+136            <meta-data
+136-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\302b0c58dbcd55df83e0d445a36b664d\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:12:13-14:85
+137                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+137-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\302b0c58dbcd55df83e0d445a36b664d\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:13:17-116
+138                android:value="com.google.firebase.components.ComponentRegistrar" />
+138-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\302b0c58dbcd55df83e0d445a36b664d\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:14:17-82
+139            <meta-data
+139-->[com.google.firebase:firebase-common:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:35:13-37:85
+140                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+140-->[com.google.firebase:firebase-common:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:36:17-109
+141                android:value="com.google.firebase.components.ComponentRegistrar" />
+141-->[com.google.firebase:firebase-common:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:37:17-82
+142            <meta-data
+142-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f63f0af65b7b7013f3ffa56504fef31e\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:25:13-27:85
+143                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
+143-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f63f0af65b7b7013f3ffa56504fef31e\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:26:17-115
+144                android:value="com.google.firebase.components.ComponentRegistrar" />
+144-->[com.google.firebase:firebase-datatransport:18.2.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f63f0af65b7b7013f3ffa56504fef31e\transformed\firebase-datatransport-18.2.0\AndroidManifest.xml:27:17-82
+145        </service>
+146
+147        <receiver
+147-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:29:9-40:20
+148            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+148-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:30:13-78
+149            android:exported="true"
+149-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:31:13-36
+150            android:permission="com.google.android.c2dm.permission.SEND" >
+150-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:32:13-73
+151            <intent-filter>
+151-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:33:13-35:29
+152                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+152-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:34:17-81
+152-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:34:25-78
+153            </intent-filter>
+154
+155            <meta-data
+155-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:37:13-39:40
+156                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
+156-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:38:17-92
+157                android:value="true" />
+157-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:39:17-37
+158        </receiver>
+159        <!--
+160             FirebaseMessagingService performs security checks at runtime,
+161             but set to not exported to explicitly avoid allowing another app to call it.
+162        -->
+163        <service
+163-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:46:9-53:19
+164            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+164-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:47:13-82
+165            android:directBootAware="true"
+165-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:48:13-43
+166            android:exported="false" >
+166-->[com.google.firebase:firebase-messaging:24.1.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\f44f3a8e05364c06d7cbf804e2afff28\transformed\firebase-messaging-24.1.0\AndroidManifest.xml:49:13-37
+167            <intent-filter android:priority="-500" >
+167-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:45:13-47:29
+168                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+168-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:46:17-78
+168-->C:\Users\aleja\StudioProjects\ProyectoAlerta\app\src\main\AndroidManifest.xml:46:25-75
+169            </intent-filter>
+170        </service>
+171
+172        <activity
+172-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb8574abfa1cf37068b6431eb8f14c3b\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
+173            android:name="androidx.compose.ui.tooling.PreviewActivity"
+173-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb8574abfa1cf37068b6431eb8f14c3b\transformed\ui-tooling\AndroidManifest.xml:24:13-71
+174            android:exported="true" />
+174-->[androidx.compose.ui:ui-tooling-android:1.10.4] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb8574abfa1cf37068b6431eb8f14c3b\transformed\ui-tooling\AndroidManifest.xml:25:13-36
+175        <activity
+175-->[androidx.compose.ui:ui-test-manifest:1.10.4] C:\Users\aleja\.gradle\caches\9.6.0\transforms\280dfb0e132a40693e8c1e9709757c9d\transformed\ui-test-manifest-1.10.4\AndroidManifest.xml:23:9-26:79
+176            android:name="androidx.activity.ComponentActivity"
+176-->[androidx.compose.ui:ui-test-manifest:1.10.4] C:\Users\aleja\.gradle\caches\9.6.0\transforms\280dfb0e132a40693e8c1e9709757c9d\transformed\ui-test-manifest-1.10.4\AndroidManifest.xml:24:13-63
+177            android:exported="true"
+177-->[androidx.compose.ui:ui-test-manifest:1.10.4] C:\Users\aleja\.gradle\caches\9.6.0\transforms\280dfb0e132a40693e8c1e9709757c9d\transformed\ui-test-manifest-1.10.4\AndroidManifest.xml:25:13-36
+178            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+178-->[androidx.compose.ui:ui-test-manifest:1.10.4] C:\Users\aleja\.gradle\caches\9.6.0\transforms\280dfb0e132a40693e8c1e9709757c9d\transformed\ui-test-manifest-1.10.4\AndroidManifest.xml:26:13-76
+179
+180        <service
+180-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:24:9-32:19
+181            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
+181-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:25:13-94
+182            android:enabled="true"
+182-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:26:13-35
+183            android:exported="false" >
+183-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:27:13-37
+184            <meta-data
+184-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:29:13-31:104
+185                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
+185-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:30:17-76
+186                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
+186-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:31:17-101
+187        </service>
+188
+189        <activity
+189-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:34:9-41:20
+190            android:name="androidx.credentials.playservices.HiddenActivity"
+190-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:35:13-76
+191            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+191-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:36:13-87
+192            android:enabled="true"
+192-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:37:13-35
+193            android:exported="false"
+193-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:38:13-37
+194            android:fitsSystemWindows="true"
+194-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:39:13-45
+195            android:theme="@style/Theme.Hidden" >
+195-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d0725a1a156a92ba88ce3c6339c767d5\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:40:13-48
+196        </activity>
+197        <activity
+197-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:23:9-27:75
+198            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+198-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:24:13-93
+199            android:excludeFromRecents="true"
+199-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:25:13-46
+200            android:exported="false"
+200-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:26:13-37
+201            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+201-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:27:13-72
+202        <!--
+203            Service handling Google Sign-In user revocation. For apps that do not integrate with
+204            Google Sign-In, this service will never be started.
+205        -->
+206        <service
+206-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:33:9-37:51
+207            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+207-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:34:13-89
+208            android:exported="true"
+208-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:35:13-36
+209            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+209-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:36:13-107
+210            android:visibleToInstantApps="true" />
+210-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\bb696051ec20f2d1b827fb3767921304\transformed\play-services-auth-20.7.0\AndroidManifest.xml:37:13-48
+211
+212        <provider
+212-->[com.google.firebase:firebase-common:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:23:9-28:39
+213            android:name="com.google.firebase.provider.FirebaseInitProvider"
+213-->[com.google.firebase:firebase-common:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:24:13-77
+214            android:authorities="com.example.proyectoalerta.firebaseinitprovider"
+214-->[com.google.firebase:firebase-common:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:25:13-72
+215            android:directBootAware="true"
+215-->[com.google.firebase:firebase-common:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:26:13-43
 216            android:exported="false"
-216-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\8f7301205055ff69cb1294408602a45a\transformed\play-services-base-18.0.1\AndroidManifest.xml:22:19-43
-217            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-217-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\8f7301205055ff69cb1294408602a45a\transformed\play-services-base-18.0.1\AndroidManifest.xml:21:19-78
+216-->[com.google.firebase:firebase-common:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:27:13-37
+217            android:initOrder="100" />
+217-->[com.google.firebase:firebase-common:21.0.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\de15604d82392cdd7099355af05e6a48\transformed\firebase-common-21.0.0\AndroidManifest.xml:28:13-36
 218
-219        <provider
-219-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
-220            android:name="androidx.startup.InitializationProvider"
-220-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
-221            android:authorities="com.example.proyectoalerta.androidx-startup"
-221-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
-222            android:exported="false" >
-222-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
-223            <meta-data
-223-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
-224                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-224-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
-225                android:value="androidx.startup" />
-225-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
-226            <meta-data
-226-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\0cd0b55806ca66a720fccb866b4531e1\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:29:13-31:52
-227                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-227-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\0cd0b55806ca66a720fccb866b4531e1\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:30:17-78
-228                android:value="androidx.startup" />
-228-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\0cd0b55806ca66a720fccb866b4531e1\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:31:17-49
-229            <meta-data
-229-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
-230                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-230-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
-231                android:value="androidx.startup" />
-231-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
-232        </provider>
-233
-234        <uses-library
-234-->[androidx.window:window:1.5.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
-235            android:name="androidx.window.extensions"
-235-->[androidx.window:window:1.5.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
-236            android:required="false" />
-236-->[androidx.window:window:1.5.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
-237        <uses-library
-237-->[androidx.window:window:1.5.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
-238            android:name="androidx.window.sidecar"
-238-->[androidx.window:window:1.5.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
-239            android:required="false" />
-239-->[androidx.window:window:1.5.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
-240
-241        <meta-data
-241-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\69c132f8b6279111092649c01ba5ab4c\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
-242            android:name="com.google.android.gms.version"
-242-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\69c132f8b6279111092649c01ba5ab4c\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
-243            android:value="@integer/google_play_services_version" />
-243-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\69c132f8b6279111092649c01ba5ab4c\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
-244
-245        <service
-245-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:28:9-34:19
-246            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
-246-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:29:13-103
-247            android:exported="false" >
-247-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:30:13-37
-248            <meta-data
-248-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:31:13-33:39
-249                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
-249-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:32:17-94
-250                android:value="cct" />
-250-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:33:17-36
-251        </service>
-252        <service
-252-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:26:9-30:19
-253            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
-253-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:27:13-117
-254            android:exported="false"
-254-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:28:13-37
-255            android:permission="android.permission.BIND_JOB_SERVICE" >
-255-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:29:13-69
+219        <activity
+219-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\8f7301205055ff69cb1294408602a45a\transformed\play-services-base-18.0.1\AndroidManifest.xml:20:9-22:45
+220            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+220-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\8f7301205055ff69cb1294408602a45a\transformed\play-services-base-18.0.1\AndroidManifest.xml:20:19-85
+221            android:exported="false"
+221-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\8f7301205055ff69cb1294408602a45a\transformed\play-services-base-18.0.1\AndroidManifest.xml:22:19-43
+222            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+222-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\aleja\.gradle\caches\9.6.0\transforms\8f7301205055ff69cb1294408602a45a\transformed\play-services-base-18.0.1\AndroidManifest.xml:21:19-78
+223
+224        <provider
+224-->[androidx.emoji2:emoji2:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+225            android:name="androidx.startup.InitializationProvider"
+225-->[androidx.emoji2:emoji2:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
+226            android:authorities="com.example.proyectoalerta.androidx-startup"
+226-->[androidx.emoji2:emoji2:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
+227            android:exported="false" >
+227-->[androidx.emoji2:emoji2:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
+228            <meta-data
+228-->[androidx.emoji2:emoji2:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+229                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+229-->[androidx.emoji2:emoji2:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+230                android:value="androidx.startup" />
+230-->[androidx.emoji2:emoji2:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\6f008b0dbcf0a727bedd1cf63c004670\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+231            <meta-data
+231-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\aleja\.gradle\caches\9.6.0\transforms\0cd0b55806ca66a720fccb866b4531e1\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:29:13-31:52
+232                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+232-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\aleja\.gradle\caches\9.6.0\transforms\0cd0b55806ca66a720fccb866b4531e1\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:30:17-78
+233                android:value="androidx.startup" />
+233-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\aleja\.gradle\caches\9.6.0\transforms\0cd0b55806ca66a720fccb866b4531e1\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:31:17-49
+234            <meta-data
+234-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+235                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+235-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+236                android:value="androidx.startup" />
+236-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+237        </provider>
+238
+239        <uses-library
+239-->[androidx.window:window:1.5.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
+240            android:name="androidx.window.extensions"
+240-->[androidx.window:window:1.5.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
+241            android:required="false" />
+241-->[androidx.window:window:1.5.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
+242        <uses-library
+242-->[androidx.window:window:1.5.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
+243            android:name="androidx.window.sidecar"
+243-->[androidx.window:window:1.5.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
+244            android:required="false" />
+244-->[androidx.window:window:1.5.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\210ad4d5695fc18ad3fe9b3b34ae44c1\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
+245
+246        <meta-data
+246-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\69c132f8b6279111092649c01ba5ab4c\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+247            android:name="com.google.android.gms.version"
+247-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\69c132f8b6279111092649c01ba5ab4c\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+248            android:value="@integer/google_play_services_version" />
+248-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\69c132f8b6279111092649c01ba5ab4c\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+249
+250        <service
+250-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:28:9-34:19
+251            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+251-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:29:13-103
+252            android:exported="false" >
+252-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:30:13-37
+253            <meta-data
+253-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:31:13-33:39
+254                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+254-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:32:17-94
+255                android:value="cct" />
+255-->[com.google.android.datatransport:transport-backend-cct:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\7bafa87cec5768cf6c65bdfc27772dbd\transformed\transport-backend-cct-3.1.9\AndroidManifest.xml:33:17-36
 256        </service>
-257
-258        <receiver
-258-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:32:9-34:40
-259            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
-259-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:33:13-132
-260            android:exported="false" />
-260-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:34:13-37
-261        <receiver
-261-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
-262            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-262-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
-263            android:directBootAware="false"
-263-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
-264            android:enabled="true"
-264-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
-265            android:exported="true"
-265-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
-266            android:permission="android.permission.DUMP" >
-266-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
-267            <intent-filter>
-267-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
-268                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-268-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
-268-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
-269            </intent-filter>
-270            <intent-filter>
-270-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
-271                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-271-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
-271-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
-272            </intent-filter>
-273            <intent-filter>
-273-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
-274                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-274-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
-274-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
-275            </intent-filter>
-276            <intent-filter>
-276-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
-277                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-277-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
-277-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
-278            </intent-filter>
-279        </receiver> <!-- The activities will be merged into the manifest of the hosting app. -->
-280        <activity
-280-->[com.google.android.play:core-common:2.0.3] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\5e5c9a0f5bf00fcc15d1bbfdee8048da\transformed\core-common-2.0.3\AndroidManifest.xml:14:9-18:65
-281            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
-281-->[com.google.android.play:core-common:2.0.3] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\5e5c9a0f5bf00fcc15d1bbfdee8048da\transformed\core-common-2.0.3\AndroidManifest.xml:15:13-93
-282            android:exported="false"
-282-->[com.google.android.play:core-common:2.0.3] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\5e5c9a0f5bf00fcc15d1bbfdee8048da\transformed\core-common-2.0.3\AndroidManifest.xml:16:13-37
-283            android:stateNotNeeded="true"
-283-->[com.google.android.play:core-common:2.0.3] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\5e5c9a0f5bf00fcc15d1bbfdee8048da\transformed\core-common-2.0.3\AndroidManifest.xml:17:13-42
-284            android:theme="@style/Theme.PlayCore.Transparent" />
-284-->[com.google.android.play:core-common:2.0.3] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\5e5c9a0f5bf00fcc15d1bbfdee8048da\transformed\core-common-2.0.3\AndroidManifest.xml:18:13-62
-285    </application>
-286
-287</manifest>
+257        <service
+257-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:26:9-30:19
+258            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+258-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:27:13-117
+259            android:exported="false"
+259-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:28:13-37
+260            android:permission="android.permission.BIND_JOB_SERVICE" >
+260-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:29:13-69
+261        </service>
+262
+263        <receiver
+263-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:32:9-34:40
+264            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+264-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:33:13-132
+265            android:exported="false" />
+265-->[com.google.android.datatransport:transport-runtime:3.1.9] C:\Users\aleja\.gradle\caches\9.6.0\transforms\d9c6a89e05ba38cbd34e99f6a7519960\transformed\transport-runtime-3.1.9\AndroidManifest.xml:34:13-37
+266        <receiver
+266-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+267            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+267-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+268            android:directBootAware="false"
+268-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+269            android:enabled="true"
+269-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+270            android:exported="true"
+270-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+271            android:permission="android.permission.DUMP" >
+271-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+272            <intent-filter>
+272-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+273                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+273-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+273-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+274            </intent-filter>
+275            <intent-filter>
+275-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+276                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+276-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+276-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+277            </intent-filter>
+278            <intent-filter>
+278-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+279                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+279-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+279-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+280            </intent-filter>
+281            <intent-filter>
+281-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+282                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+282-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+282-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\aleja\.gradle\caches\9.6.0\transforms\1bea22712474331e83b3101b05b98208\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+283            </intent-filter>
+284        </receiver> <!-- The activities will be merged into the manifest of the hosting app. -->
+285        <activity
+285-->[com.google.android.play:core-common:2.0.3] C:\Users\aleja\.gradle\caches\9.6.0\transforms\5e5c9a0f5bf00fcc15d1bbfdee8048da\transformed\core-common-2.0.3\AndroidManifest.xml:14:9-18:65
+286            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+286-->[com.google.android.play:core-common:2.0.3] C:\Users\aleja\.gradle\caches\9.6.0\transforms\5e5c9a0f5bf00fcc15d1bbfdee8048da\transformed\core-common-2.0.3\AndroidManifest.xml:15:13-93
+287            android:exported="false"
+287-->[com.google.android.play:core-common:2.0.3] C:\Users\aleja\.gradle\caches\9.6.0\transforms\5e5c9a0f5bf00fcc15d1bbfdee8048da\transformed\core-common-2.0.3\AndroidManifest.xml:16:13-37
+288            android:stateNotNeeded="true"
+288-->[com.google.android.play:core-common:2.0.3] C:\Users\aleja\.gradle\caches\9.6.0\transforms\5e5c9a0f5bf00fcc15d1bbfdee8048da\transformed\core-common-2.0.3\AndroidManifest.xml:17:13-42
+289            android:theme="@style/Theme.PlayCore.Transparent" />
+289-->[com.google.android.play:core-common:2.0.3] C:\Users\aleja\.gradle\caches\9.6.0\transforms\5e5c9a0f5bf00fcc15d1bbfdee8048da\transformed\core-common-2.0.3\AndroidManifest.xml:18:13-62
+290    </application>
+291
+292</manifest>

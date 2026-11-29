@@ -39,6 +39,8 @@ import com.example.proyectoalerta.ui.theme.GreenOk
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
 import com.example.proyectoalerta.ui.viewmodel.ConnectionViewModel
+import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.Spacer
 
 @SuppressLint("MissingPermission")
 @Composable
@@ -126,6 +128,15 @@ fun ConfigScreen() {
                 ) {
                     Text("Desconectar Arduino")
                 }
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = { viewModel.sincronizarPendientes() },
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)), // Verde
+                shape = RoundedCornerShape(50)
+            ) {
+                Text("Sincronizar alertas pendientes")
             }
         }
     }

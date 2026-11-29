@@ -8,8 +8,22 @@
         android:minSdkVersion="24"
         android:targetSdkVersion="37" />
 
+    <!-- Permisos de Notificaciones -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Permisos para Bluetooth BLE -->
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="true" />
+
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Permisos de ubicación necesarios para que el Bluetooth funcione en Android antiguo -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" /> <!-- Required by older versions of Google Play services to create IID tokens -->
@@ -38,12 +52,9 @@
         <activity
             android:name="com.example.proyectoalerta.MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
             android:launchMode="singleTop"
             android:theme="@style/Theme.ProyectoAlerta"
             android:windowSoftInputMode="adjustResize" >
-
-            <!-- AQUÍ ESTABA EL ERROR: category.LAUNCHER en vez de action.MAIN -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -51,13 +62,7 @@
             </intent-filter>
         </activity>
 
-        <service
-            android:name="com.example.proyectoalerta.services.MyFirebaseMessagingService"
-            android:exported="false" >
-            <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-            </intent-filter>
-        </service>
+        <!-- Servicio de Notificaciones de Alerta -->
         <service
             android:name="com.example.proyectoalerta.services.AlertFirebaseMessagingService"
             android:exported="false" >
