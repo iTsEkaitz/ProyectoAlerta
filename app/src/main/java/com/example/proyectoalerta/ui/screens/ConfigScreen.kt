@@ -1,12 +1,22 @@
 package com.example.proyectoalerta.ui.screens
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
@@ -21,81 +31,40 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import com.example.proyectoalerta.data.EstadoBle
 import com.example.proyectoalerta.ui.components.Header
 import com.example.proyectoalerta.ui.theme.CardGray
 import com.example.proyectoalerta.ui.theme.GreenOk
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
-import kotlinx.coroutines.delay
-
-enum class ConnectionMode {
-    WIFI,
-    BLUETOOTH
-}
+import com.example.proyectoalerta.ui.viewmodel.ConnectionViewModel
 
 @SuppressLint("MissingPermission")
 @Composable
 fun ConfigScreen() {
-    var selectedMode by remember { mutableStateOf(ConnectionMode.WIFI) }
-
-    // WiFi search state
-    var isSearchingWifi by remember { mutableStateOf(false) }
-    var wifiSearchTrigger by remember { mutableIntStateOf(0) }
-
-    // Track connected devices
-    var connectedDevices by remember { mutableStateOf(setOf<String>()) }
-
-    // Device currently connecting
-    var connectingDeviceName by remember { mutableStateOf<String?>(null) }
-
     val context = LocalContext.current
+    val viewModel = remember { ConnectionViewModel(context) }
+    val ble = viewModel.ble
 
-    // Trigger WiFi network search when WiFi is selected
-    LaunchedEffect(selectedMode, wifiSearchTrigger) {
-        if (selectedMode == ConnectionMode.WIFI) {
-            isSearchingWifi = true
-            delay(2000)
-            isSearchingWifi = false
-        }
+    // Lógica de Permisos de Bluetooth
+    val permisos = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
+    } else {
+        arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
     }
 
-    // Handle connection delay simulation
-    LaunchedEffect(connectingDeviceName) {
-        connectingDeviceName?.let { deviceName ->
-            delay(2000)
-            connectedDevices += deviceName
-            connectingDeviceName = null
-        }
+    var permisosConcedidos by remember {
+        mutableStateOf(permisos.all { ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED })
     }
 
-    // Get paired Bluetooth devices safely
-    val bluetoothDevices = remember(selectedMode) {
-        if (selectedMode == ConnectionMode.BLUETOOTH) {
-            val list = mutableListOf<String>()
-            try {
-                val bluetoothManager = context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
-                val bluetoothAdapter = bluetoothManager?.adapter ?: @Suppress("DEPRECATION") BluetoothAdapter.getDefaultAdapter()
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
+        permisosConcedidos = result.values.all { it }
+    }
 
-                if (bluetoothAdapter != null && bluetoothAdapter.isEnabled) {
-                    val bonded = bluetoothAdapter.bondedDevices
-                    bonded?.forEach { device ->
-                        device.name?.let { name ->
-                            if (name.isNotBlank() && !list.contains(name)) {
-                                list.add(name)
-                            }
-                        }
-                    }
-                }
-            } catch (_: SecurityException) {
-                // Ignore security exception if Bluetooth permission is missing
-            }
-            if (list.isEmpty()) {
-                list.add("Arduino Casa")
-                list.add("Arduino-HC05")
-            }
-            list
-        } else {
-            emptyList()
+    LaunchedEffect(Unit) {
+        if (!permisosConcedidos) {
+            launcher.launch(permisos)
         }
     }
 
@@ -104,144 +73,61 @@ fun ConfigScreen() {
             .padding(24.dp)
             .fillMaxSize()
     ) {
-        Header("Configuración IoT")
-        Text("Conexión del Arduino", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-        Spacer(modifier = Modifier.height(8.dp))
+        Header("Conexión IoT")
+        Text("Vincular Arduino", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        Text("Estado: ${ble.mensaje}", color = if (ble.estado == EstadoBle.LISTO) GreenOk else PanicRed, fontSize = 12.sp)
 
-        // Toggle buttons (WiFi selected by default)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(50))
-                .background(CardGray)
-                .padding(4.dp)
-        ) {
+        Spacer(modifier = Modifier.height(16.dp))
+
+        if (!permisosConcedidos) {
+            Button(onClick = { launcher.launch(permisos) }, colors = ButtonDefaults.buttonColors(containerColor = PanicRed)) {
+                Text("Conceder permisos de Bluetooth")
+            }
+        } else {
+            // Botón para escanear
             Button(
-                onClick = {
-                    if (selectedMode != ConnectionMode.BLUETOOTH) {
-                        selectedMode = ConnectionMode.BLUETOOTH
-                    }
-                },
-                modifier = Modifier.weight(1f),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (selectedMode == ConnectionMode.BLUETOOTH) Color(0xFFFFE3E4) else Color.Transparent,
-                    contentColor = if (selectedMode == ConnectionMode.BLUETOOTH) PanicRed else TextGray
-                ),
+                onClick = { ble.escanear() },
+                enabled = ble.estado != EstadoBle.ESCANEANDO && ble.estado != EstadoBle.LISTO,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = PanicRed),
                 shape = RoundedCornerShape(50)
             ) {
-                Text("Bluetooth", fontSize = 12.sp)
+                Text(if (ble.estado == EstadoBle.ESCANEANDO) "Buscando..." else "Buscar Arduino")
             }
 
-            Button(
-                onClick = {
-                    if (selectedMode == ConnectionMode.WIFI) {
-                        wifiSearchTrigger++
-                    } else {
-                        selectedMode = ConnectionMode.WIFI
-                    }
-                },
-                modifier = Modifier.weight(1f),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (selectedMode == ConnectionMode.WIFI) Color(0xFFFFE3E4) else Color.Transparent,
-                    contentColor = if (selectedMode == ConnectionMode.WIFI) PanicRed else TextGray
-                ),
-                shape = RoundedCornerShape(50)
-            ) {
-                Text("WiFi", fontSize = 12.sp)
-            }
-        }
+            Spacer(modifier = Modifier.height(16.dp))
 
-        Spacer(modifier = Modifier.height(24.dp))
+            // Lista de dispositivos encontrados
+            LazyColumn(modifier = Modifier.weight(1f)) {
+                items(ble.encontrados) { result ->
+                    val deviceName = result.scanRecord?.deviceName ?: "Dispositivo Desconocido"
+                    val isConnected = ble.estado == EstadoBle.LISTO
 
-        // Content section based on selected tab
-        when (selectedMode) {
-            ConnectionMode.WIFI -> {
-                if (isSearchingWifi) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(32.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            CircularProgressIndicator(color = PanicRed)
-                            Spacer(modifier = Modifier.height(16.dp))
-                            Text("Buscando redes WiFi...", color = TextGray, fontSize = 14.sp)
-                        }
-                    }
-                } else {
-                    val wifiDevices = listOf("Arduino-Riego")
-                    Text(
-                        "Dispositivos en red · ${wifiDevices.size}",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    wifiDevices.forEach { deviceName ->
-                        DeviceCard(
-                            deviceName = deviceName,
-                            connectionType = "WiFi",
-                            isConnected = connectedDevices.contains(deviceName),
-                            onClick = {
-                                if (!connectedDevices.contains(deviceName)) {
-                                    connectingDeviceName = deviceName
-                                }
-                            }
-                        )
-                    }
-                }
-            }
-
-            ConnectionMode.BLUETOOTH -> {
-                Text(
-                    "Bluetooth listo para conectar en la UA3",
-                    color = TextGray,
-                    fontSize = 12.sp,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-                Text(
-                    "Dispositivos vinculados · ${bluetoothDevices.size}",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-
-                bluetoothDevices.forEach { deviceName ->
                     DeviceCard(
                         deviceName = deviceName,
-                        connectionType = "Bluetooth",
-                        isConnected = connectedDevices.contains(deviceName),
+                        connectionType = "Bluetooth (BLE)",
+                        isConnected = isConnected && ble.mensaje.contains("Listo"),
                         onClick = {
-                            if (!connectedDevices.contains(deviceName)) {
-                                connectingDeviceName = deviceName
+                            if (ble.estado != EstadoBle.LISTO) {
+                                ble.conectar(result.device)
                             }
                         }
                     )
                 }
             }
-        }
-    }
 
-    // Dialog when connecting to a device
-    if (connectingDeviceName != null) {
-        AlertDialog(
-            onDismissRequest = { /* Prevent dismiss while connecting */ },
-            title = {
-                Text("Conectando...", fontWeight = FontWeight.Bold)
-            },
-            text = {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.padding(vertical = 8.dp)
+            // Botón para desconectar si está conectado
+            if (ble.estado == EstadoBle.LISTO) {
+                Button(
+                    onClick = { ble.desconectar() },
+                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.Gray),
+                    shape = RoundedCornerShape(50)
                 ) {
-                    CircularProgressIndicator(color = PanicRed, modifier = Modifier.size(36.dp))
-                    Text("Estableciendo conexión con $connectingDeviceName", fontSize = 14.sp)
+                    Text("Desconectar Arduino")
                 }
-            },
-            confirmButton = {}
-        )
+            }
+        }
     }
 }
 
@@ -272,7 +158,7 @@ fun DeviceCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(deviceName, fontWeight = FontWeight.Bold)
                 Text(
-                    text = if (isConnected) "Conectado por $connectionType" else "Toque para conectar ($connectionType)",
+                    text = if (isConnected) "Conectado vía $connectionType" else "Toque para conectar",
                     color = if (isConnected) GreenOk else TextGray,
                     fontSize = 12.sp
                 )
