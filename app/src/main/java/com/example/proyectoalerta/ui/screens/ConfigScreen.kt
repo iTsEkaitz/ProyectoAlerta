@@ -44,9 +44,9 @@ import androidx.compose.foundation.layout.Spacer
 
 @SuppressLint("MissingPermission")
 @Composable
-fun ConfigScreen() {
+fun ConfigScreen(connectionViewModel: ConnectionViewModel) {
     val context = LocalContext.current
-    val viewModel = remember { ConnectionViewModel(context) }
+    val viewModel = connectionViewModel
     val ble = viewModel.ble
 
     // Lógica de Permisos de Bluetooth

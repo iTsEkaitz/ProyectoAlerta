@@ -31,6 +31,8 @@ import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
 import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
 import com.google.firebase.auth.FirebaseAuth
+import androidx.compose.ui.platform.LocalContext
+import com.example.proyectoalerta.ui.viewmodel.ConnectionViewModel
 
 enum class Screen { Login, Register, Recover, Home, Alert, History, Group, Config, Create }
 
@@ -52,6 +54,7 @@ fun AppNavigation(
     var showLogoutDialog by remember { mutableStateOf(false) }
     var lastHandledAlertId by remember { mutableStateOf("") }
     val context = LocalContext.current
+    val connectionViewModel = remember { ConnectionViewModel(context) }
 
     // Actualizar pantalla cuando cambia la pantalla inicial recibida por Intent o estado de autenticación
     LaunchedEffect(initialScreen) {
@@ -135,7 +138,7 @@ fun AppNavigation(
                 )
                 Screen.History -> HistoryScreen()
                 Screen.Group -> GroupScreen(onCreateGroupClick = { currentScreen = Screen.Create })
-                Screen.Config -> ConfigScreen()
+                Screen.Config -> ConfigScreen(connectionViewModel = connectionViewModel)
                 Screen.Create -> CreateGroupScreen(onBack = { currentScreen = Screen.Group })
             }
         }

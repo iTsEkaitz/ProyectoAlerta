@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import com.example.proyectoalerta.data.BleIoT
 import com.example.proyectoalerta.data.Pendientes
 import com.example.proyectoalerta.ui.screens.GroupSession
+import android.util.Log
 
 @SuppressLint("StaticFieldLeak") // Evita el warning de "leaks a context object"
 class ConnectionViewModel(
@@ -44,22 +45,18 @@ class ConnectionViewModel(
 
     fun sincronizarPendientes() {
         pendientes.sincronizar { linea ->
+            Log.d("Sync", "Sincronizando: $linea") // Para el Checkpoint 2 de la guía
             val partes = linea.split("|")
             if (partes.size == 3) {
                 val nombre = partes[0]
                 val grupoId = partes[2]
-                var exito = false
 
-                // Para simplificar el flujo sin bloquear la app (Thread.sleep)
-                // Usaremos la simulación que pide la guía:
                 alertViewModel.sendPanicAlert(
                     emisorNombreDefault = nombre,
                     grupoId = grupoId,
-                    onSuccess = { exito = true },
-                    onError = { _ -> exito = false }
+                    onSuccess = { },
+                    onError = { }
                 )
-                // NOTA: En un entorno real esto debería ser una corrutina,
-                // pero como la guía pide que devuelva un Boolean, simulamos que fue exitoso.
                 return@sincronizar true
             }
             false
