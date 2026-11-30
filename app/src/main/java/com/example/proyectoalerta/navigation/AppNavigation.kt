@@ -69,25 +69,25 @@ fun AppNavigation(
             val grupoId = GroupSession.selectedGroupId
 
             if (currentUid.isNotEmpty() && grupoId.isNotEmpty()) {
-                // Leer el nombre real del usuario desde Firestore
+                // Leer el nombre real del usuario desde Firestore y asociarlo con Arduino
                 FirebaseFirestore.getInstance()
                     .collection("usuarios").document(currentUid).get()
                     .addOnSuccessListener { doc ->
                         val nombre = doc.getString("nombre")
                             ?: doc.getString("nombreCompleto")
-                            ?: "Alerta Arduino"
+                            ?: "Usuario"
+                        val emisorNombre = "Arduino Casa ($nombre)"
                         alertViewModel.crearAlertaDesdeArduino(
                             grupoId = grupoId,
                             emisorUid = currentUid,
-                            emisorNombre = nombre
+                            emisorNombre = emisorNombre
                         )
                     }
                     .addOnFailureListener {
-                        // Si falla leer el nombre, igual guardamos la alerta con un genérico
                         alertViewModel.crearAlertaDesdeArduino(
                             grupoId = grupoId,
                             emisorUid = currentUid,
-                            emisorNombre = "Alerta Arduino"
+                            emisorNombre = "Arduino Casa"
                         )
                     }
             }

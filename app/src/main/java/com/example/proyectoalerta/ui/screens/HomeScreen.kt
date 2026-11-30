@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.proyectoalerta.ble.BleManager
 import com.example.proyectoalerta.ble.EstadoBle
 import com.example.proyectoalerta.ui.components.Header
@@ -28,6 +29,10 @@ import com.example.proyectoalerta.ui.theme.AlertBg
 import com.example.proyectoalerta.ui.theme.GreenOk
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
+import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.seconds
@@ -37,19 +42,67 @@ fun HomeScreen(
     bleManager: BleManager,
     estadoBle: EstadoBle,
     onAlertTriggered: () -> Unit,
-    onPedirPermisos: () -> Unit
+    onPedirPermisos: () -> Unit,
+    alertViewModel: AlertViewModel = viewModel()
 ) {
     var isHolding by remember { mutableStateOf(false) }
-    var holdJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var holdJob by remember { mutableStateOf<Job?>(null) }
     val scope = rememberCoroutineScope()
+
+    val currentUid = FirebaseAuth.getInstance().currentUser?.uid ?: ""
+    val db = FirebaseFirestore.getInstance()
+
+    var userName by remember { mutableStateOf("Usuario") }
+    var groupName by remember { mutableStateOf(GroupSession.selectedGroupName.ifEmpty { "Mi Grupo" }) }
+    var memberCount by remember { mutableStateOf(0) }
+
+    // Cargar nombre del usuario desde Firestore o Auth
+    LaunchedEffect(currentUid) {
+        if (currentUid.isNotEmpty()) {
+            db.collection("usuarios").document(currentUid).get()
+                .addOnSuccessListener { doc ->
+                    val name = doc.getString("nombre")
+                        ?: doc.getString("nombreCompleto")
+                        ?: FirebaseAuth.getInstance().currentUser?.displayName
+                        ?: "Usuario"
+                    userName = name
+                }
+                .addOnFailureListener {
+                    val fallback = FirebaseAuth.getInstance().currentUser?.displayName ?: "Usuario"
+                    userName = fallback
+                }
+        }
+    }
+
+    // Cargar información del grupo seleccionado y número de miembros
+    LaunchedEffect(GroupSession.selectedGroupId) {
+        val gId = GroupSession.selectedGroupId
+        if (gId.isNotEmpty()) {
+            db.collection("groups").document(gId).get()
+                .addOnSuccessListener { doc ->
+                    val gName = doc.getString("nombreGrupo")
+                        ?: doc.getString("name")
+                        ?: GroupSession.selectedGroupName.ifEmpty { "Grupo Familiar" }
+                    val members = (doc.get("members") as? List<*>)?.filterIsInstance<String>() ?: emptyList()
+                    groupName = gName
+                    memberCount = members.size
+                    GroupSession.selectedGroupName = gName
+                }
+        }
+    }
 
     Column(
         modifier = Modifier.padding(24.dp).fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Header("Alerta de Pánico")
-        Text("Hola, Ana", fontSize = 28.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.Start))
-        Text("Familia Rivera · 4 miembros", color = TextGray, fontSize = 12.sp, modifier = Modifier.align(Alignment.Start))
+        Text("Hola, $userName", fontSize = 28.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.Start))
+        Text(
+            "$groupName${if (memberCount > 0) " · $memberCount miembros" else ""}",
+            color = TextGray,
+            fontSize = 12.sp,
+            modifier = Modifier.align(Alignment.Start)
+        )
         Spacer(modifier = Modifier.height(24.dp))
 
         // --- Banner de estado BLE real ---
@@ -97,7 +150,19 @@ fun HomeScreen(
                             isHolding = true
                             holdJob = scope.launch {
                                 delay(1.seconds)
-                                onAlertTriggered()
+                                val grupoId = GroupSession.selectedGroupId
+                                if (currentUid.isNotEmpty() && grupoId.isNotEmpty()) {
+                                    alertViewModel.crearAlerta(
+                                        grupoId = grupoId,
+                                        emisorUid = currentUid,
+                                        emisorNombre = userName,
+                                        origen = "app",
+                                        onSuccess = { onAlertTriggered() },
+                                        onError = { onAlertTriggered() }
+                                    )
+                                } else {
+                                    onAlertTriggered()
+                                }
                             }
                             val released = tryAwaitRelease()
                             if (released) {
@@ -121,7 +186,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.weight(1f))
         Text(
-            "Al activarlo, avisaremos a todos los miembros de tu familia.",
+            "Al activarlo, avisaremos a todos los miembros de tu grupo ($groupName).",
             textAlign = TextAlign.Center,
             color = TextGray,
             fontSize = 12.sp

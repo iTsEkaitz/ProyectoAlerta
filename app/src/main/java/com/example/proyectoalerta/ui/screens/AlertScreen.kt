@@ -17,15 +17,69 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.proyectoalerta.ble.BleManager
 import com.example.proyectoalerta.ui.theme.PanicRed
+import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.seconds
 
 @Composable
-fun AlertScreen(bleManager: BleManager, onConfirm: () -> Unit) {
+fun AlertScreen(
+    bleManager: BleManager,
+    onConfirm: () -> Unit,
+    alertViewModel: AlertViewModel = viewModel()
+) {
     var seconds by remember { mutableIntStateOf(15) }
     var confirmed by remember { mutableStateOf(false) }
+
+    val db = FirebaseFirestore.getInstance()
+    val selectedGroupId = GroupSession.selectedGroupId
+    val currentUid = FirebaseAuth.getInstance().currentUser?.uid ?: ""
+
+    var emisorNombre by remember { mutableStateOf("Alguien") }
+    var origenAlerta by remember { mutableStateOf("app") }
+    var currentAlertId by remember { mutableStateOf("") }
+
+    // Escuchar la última alerta pendiente del grupo actual en Firestore
+    DisposableEffect(selectedGroupId) {
+        val listener = if (selectedGroupId.isNotEmpty()) {
+            db.collection("alertas")
+                .whereEqualTo("grupoId", selectedGroupId)
+                .whereEqualTo("estado", "pendiente")
+                .addSnapshotListener { snapshot, error ->
+                    if (error == null && snapshot != null && !snapshot.isEmpty) {
+                        val latestDoc = snapshot.documents.maxByOrNull { it.getTimestamp("timestamp")?.seconds ?: 0L }
+                        if (latestDoc != null) {
+                            currentAlertId = latestDoc.id
+                            emisorNombre = latestDoc.getString("emisorNombre") ?: "Alguien"
+                            origenAlerta = latestDoc.getString("origen") ?: "app"
+                        }
+                    } else {
+                        currentAlertId = ""
+                        db.collection("usuarios").document(currentUid).get()
+                            .addOnSuccessListener { doc ->
+                                emisorNombre = doc.getString("nombre")
+                                    ?: doc.getString("nombreCompleto")
+                                    ?: FirebaseAuth.getInstance().currentUser?.displayName
+                                    ?: "Usuario"
+                            }
+                    }
+                }
+        } else {
+            val currentName = FirebaseAuth.getInstance().currentUser?.displayName
+                ?: FirebaseAuth.getInstance().currentUser?.email?.substringBefore("@")
+                ?: "Usuario"
+            emisorNombre = currentName
+            null
+        }
+
+        onDispose {
+            listener?.remove()
+        }
+    }
 
     LaunchedEffect(seconds, confirmed) {
         if (seconds > 0 && !confirmed) {
@@ -44,8 +98,18 @@ fun AlertScreen(bleManager: BleManager, onConfirm: () -> Unit) {
         }
         Spacer(modifier = Modifier.height(32.dp))
         Text("AYUDA SOLICITADA", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-        Text("Quién presionó", color = Color.White.copy(alpha = 0.7f), fontSize = 14.sp)
-        Text("Carlos Rivera", color = Color.White, fontSize = 36.sp, fontWeight = FontWeight.Bold)
+        Text(
+            if (origenAlerta == "arduino") "Dispositivo Arduino BLE" else "Quién presionó",
+            color = Color.White.copy(alpha = 0.7f),
+            fontSize = 14.sp
+        )
+        Text(
+            emisorNombre,
+            color = Color.White,
+            fontSize = if (emisorNombre.length > 15) 24.sp else 32.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
         Spacer(modifier = Modifier.height(32.dp))
 
         Box(
@@ -73,7 +137,7 @@ fun AlertScreen(bleManager: BleManager, onConfirm: () -> Unit) {
             color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold
         )
         Text(
-            "Confirma la recepción y contacta a Carlos.",
+            "Confirma la recepción y contacta a $emisorNombre.",
             color = Color.White.copy(alpha = 0.8f),
             fontSize = 14.sp,
             textAlign = TextAlign.Center
@@ -82,8 +146,22 @@ fun AlertScreen(bleManager: BleManager, onConfirm: () -> Unit) {
 
         Button(
             onClick = {
-                bleManager.confirmarRecepcion()   // envía 0x03 al Arduino → parpadea LED
-                confirmed = true
+                if (currentAlertId.isNotEmpty()) {
+                    alertViewModel.confirmAlert(
+                        alertaId = currentAlertId,
+                        onSuccess = {
+                            bleManager.confirmarRecepcion() // envía 0x03 al Arduino
+                            confirmed = true
+                        },
+                        onError = {
+                            bleManager.confirmarRecepcion()
+                            confirmed = true
+                        }
+                    )
+                } else {
+                    bleManager.confirmarRecepcion()
+                    confirmed = true
+                }
             },
             enabled = !confirmed,
             modifier = Modifier.fillMaxWidth().height(50.dp),

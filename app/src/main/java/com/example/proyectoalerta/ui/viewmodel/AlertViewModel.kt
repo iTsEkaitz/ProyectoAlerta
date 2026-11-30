@@ -11,13 +11,14 @@ class AlertViewModel : ViewModel() {
     private val db = FirebaseFirestore.getInstance()
 
     /**
-     * Crea una nueva alerta en Firestore cuando el Arduino envía 0x01 por BLE.
+     * Crea una nueva alerta en Firestore (desde la app o Arduino).
      * Se marca como "pendiente" y queda asociada al grupo seleccionado.
      */
-    fun crearAlertaDesdeArduino(
+    fun crearAlerta(
         grupoId: String,
         emisorUid: String,
         emisorNombre: String,
+        origen: String = "app",
         onSuccess: () -> Unit = {},
         onError: (String) -> Unit = {}
     ) {
@@ -36,7 +37,7 @@ class AlertViewModel : ViewModel() {
             "emisorNombre" to emisorNombre,
             "timestamp" to Timestamp.now(),
             "estado" to "pendiente",
-            "origen" to "arduino"
+            "origen" to origen
         )
 
         db.collection("alertas").add(alertaData)
@@ -44,6 +45,19 @@ class AlertViewModel : ViewModel() {
             .addOnFailureListener { e ->
                 onError(e.localizedMessage ?: "Error al guardar la alerta")
             }
+    }
+
+    /**
+     * Crea una nueva alerta en Firestore cuando el Arduino envía 0x01 por BLE.
+     */
+    fun crearAlertaDesdeArduino(
+        grupoId: String,
+        emisorUid: String,
+        emisorNombre: String,
+        onSuccess: () -> Unit = {},
+        onError: (String) -> Unit = {}
+    ) {
+        crearAlerta(grupoId, emisorUid, emisorNombre, origen = "arduino", onSuccess, onError)
     }
 
     /**
