@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ExitToApp
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.People
@@ -31,6 +31,7 @@ import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
 import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
 import com.google.firebase.auth.FirebaseAuth
+import com.example.proyectoalerta.ui.viewmodel.ConnectionViewModel
 
 enum class Screen { Login, Register, Recover, Home, Alert, History, Group, Config, Create }
 
@@ -52,6 +53,7 @@ fun AppNavigation(
     var showLogoutDialog by remember { mutableStateOf(false) }
     var lastHandledAlertId by remember { mutableStateOf("") }
     val context = LocalContext.current
+    val connectionViewModel = remember { ConnectionViewModel(context) }
 
     // Actualizar pantalla cuando cambia la pantalla inicial recibida por Intent o estado de autenticación
     LaunchedEffect(initialScreen) {
@@ -123,19 +125,20 @@ fun AppNavigation(
                     onSave = { currentScreen = Screen.Login }
                 )
                 Screen.Recover -> RecoverScreen(onBack = { currentScreen = Screen.Login })
-                Screen.Home -> HomeScreen()
+                Screen.Home -> HomeScreen(connectionViewModel = connectionViewModel)
                 Screen.Alert -> AlertScreen(
                     alertaId = activeAlertaId,
                     emisorNombre = activeEmisor,
                     hora = activeHora,
+                    connectionViewModel = connectionViewModel,
                     onClose = {
                         // El receptor cierra la pantalla de alerta y regresa a su pantalla anterior
                         currentScreen = if (previousScreen != Screen.Alert) previousScreen else Screen.Home
                     }
                 )
-                Screen.History -> HistoryScreen()
+                Screen.History -> HistoryScreen(connectionViewModel = connectionViewModel)
                 Screen.Group -> GroupScreen(onCreateGroupClick = { currentScreen = Screen.Create })
-                Screen.Config -> ConfigScreen()
+                Screen.Config -> ConfigScreen(connectionViewModel = connectionViewModel)
                 Screen.Create -> CreateGroupScreen(onBack = { currentScreen = Screen.Group })
             }
         }
@@ -212,7 +215,7 @@ fun BottomNavBar(
         )
         // BOTÓN PARA CERRAR SESIÓN
         NavigationBarItem(
-            icon = { Icon(Icons.Default.ExitToApp, contentDescription = "Salir") },
+            icon = { Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = "Salir") },
             label = { Text("Salir", fontSize = 10.sp) },
             selected = false,
             onClick = { onLogoutClick() },
