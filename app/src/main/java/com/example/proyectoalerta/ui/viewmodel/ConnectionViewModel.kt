@@ -10,7 +10,7 @@ import android.util.Log
 
 @SuppressLint("StaticFieldLeak") // Evita el warning de "leaks a context object"
 class ConnectionViewModel(
-    private val context: Context,
+    val context: Context,
     private val alertViewModel: AlertViewModel = AlertViewModel()
 ) : ViewModel() {
 
@@ -79,5 +79,14 @@ class ConnectionViewModel(
     override fun onCleared() {
         super.onCleared()
         ble.cerrar()
+    }
+
+    fun enviarComandoArduino(comando: Int) {
+        if (ble.estado == com.example.proyectoalerta.data.EstadoBle.LISTO) {
+            val tipo = 0x02
+            val firma = tipo xor comando
+            val trama = byteArrayOf(0xA5.toByte(), tipo.toByte(), comando.toByte(), firma.toByte())
+            ble.enviarBytes(trama)
+        }
     }
 }

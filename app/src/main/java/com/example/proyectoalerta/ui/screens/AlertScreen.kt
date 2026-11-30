@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
+import com.example.proyectoalerta.ui.viewmodel.ConnectionViewModel
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.seconds
 
@@ -32,7 +33,8 @@ fun AlertScreen(
     emisorNombre: String = "Carlos Rivera",
     hora: String = "",
     onClose: () -> Unit,
-    alertViewModel: AlertViewModel = remember { AlertViewModel() },
+    connectionViewModel: ConnectionViewModel,
+    alertViewModel: AlertViewModel = remember { AlertViewModel() }
 ) {
     var seconds by remember { mutableIntStateOf(15) }
     var confirmed by remember { mutableStateOf(false) }
@@ -119,6 +121,7 @@ fun AlertScreen(
                     onSuccess = {
                         isConfirming = false
                         confirmed = true
+                        connectionViewModel.enviarComandoArduino(0x03)
                         Toast.makeText(context, "Recepción confirmada con éxito", Toast.LENGTH_SHORT).show()
                     },
                     onError = { errorMsg ->

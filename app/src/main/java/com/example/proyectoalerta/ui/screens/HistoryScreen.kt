@@ -23,6 +23,7 @@ import com.example.proyectoalerta.ui.theme.GreenOk
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
 import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
+import com.example.proyectoalerta.ui.viewmodel.ConnectionViewModel
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -50,6 +51,7 @@ fun formatTimestamp(timestamp: Timestamp?): String {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryScreen(
+    connectionViewModel: ConnectionViewModel,
     alertViewModel: AlertViewModel = remember { AlertViewModel() }
 ) {
     val db = FirebaseFirestore.getInstance()
@@ -254,6 +256,7 @@ fun HistoryScreen(
                                 onSuccess = {
                                     isConfirming = false
                                     Toast.makeText(context, "Recepción confirmada con éxito", Toast.LENGTH_SHORT).show()
+                                    connectionViewModel.enviarComandoArduino(0x03)
                                     val currentUser = FirebaseAuth.getInstance().currentUser
                                     selectedAlertForDetails = alert.copy(
                                         estado = "confirmada",
@@ -261,7 +264,7 @@ fun HistoryScreen(
                                         horaConfirmacion = Timestamp.now()
                                     )
                                 },
-                                onError = { err ->
+                                onError = { err: String ->
                                     isConfirming = false
                                     Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
                                 }
