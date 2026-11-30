@@ -10,108 +10,98 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.example.proyectoalerta.data.SecurePreferencesManager
-import com.example.proyectoalerta.ui.screens.*
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.proyectoalerta.ble.BleManager
+import com.example.proyectoalerta.ble.EstadoBle
+import com.example.proyectoalerta.ui.screens.AlertScreen
+import com.example.proyectoalerta.ui.screens.ConfigScreen
+import com.example.proyectoalerta.ui.screens.CreateGroupScreen
+import com.example.proyectoalerta.ui.screens.GroupScreen
+import com.example.proyectoalerta.ui.screens.GroupSession
+import com.example.proyectoalerta.ui.screens.HistoryScreen
+import com.example.proyectoalerta.ui.screens.HomeScreen
+import com.example.proyectoalerta.ui.screens.LoginScreen
+import com.example.proyectoalerta.ui.screens.RecoverScreen
+import com.example.proyectoalerta.ui.screens.RegisterScreen
 import com.example.proyectoalerta.ui.theme.BgLight
 import com.example.proyectoalerta.ui.theme.PanicRed
 import com.example.proyectoalerta.ui.theme.TextGray
 import com.example.proyectoalerta.ui.viewmodel.AlertViewModel
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 enum class Screen { Login, Register, Recover, Home, Alert, History, Group, Config, Create }
 
 @Composable
 fun AppNavigation(
-    initialScreen: Screen = Screen.Login,
-    incomingAlertId: String? = null,
-    incomingAlertEmisor: String? = null,
-    incomingAlertHora: String? = null,
-    alertViewModel: AlertViewModel = remember { AlertViewModel() },
+    bleManager: BleManager,
+    onPedirPermisos: () -> Unit
 ) {
-    var currentScreen by remember { mutableStateOf(initialScreen) }
-    var previousScreen by remember { mutableStateOf(Screen.Home) }
+    var currentScreen by remember { mutableStateOf(Screen.Login) }
 
-    var activeAlertaId by remember { mutableStateOf(incomingAlertId ?: "") }
-    var activeEmisor by remember { mutableStateOf(incomingAlertEmisor ?: "Carlos Rivera") }
-    var activeHora by remember { mutableStateOf(incomingAlertHora ?: "") }
+    val estadoBle by bleManager.estado.collectAsState()
+    val contadorAlertas by bleManager.contadorAlertas.collectAsState()
 
-    var showLogoutDialog by remember { mutableStateOf(false) }
-    var lastHandledAlertId by remember { mutableStateOf("") }
-    val context = LocalContext.current
+    val alertViewModel: AlertViewModel = viewModel()
 
-    // Actualizar pantalla cuando cambia la pantalla inicial recibida por Intent o estado de autenticación
-    LaunchedEffect(initialScreen) {
-        currentScreen = initialScreen
-    }
-
-    // Si se activa externamente mediante Intent (Notificación FCM)
-    LaunchedEffect(incomingAlertId, incomingAlertEmisor, incomingAlertHora) {
-        if (incomingAlertId != null) {
+    // Cuando el Arduino envía una alerta nueva, navegar y guardar en Firestore
+    LaunchedEffect(contadorAlertas) {
+        if (contadorAlertas > 0) {
             currentScreen = Screen.Alert
-            activeAlertaId = incomingAlertId
-            activeEmisor = incomingAlertEmisor ?: "Carlos Rivera"
-            activeHora = incomingAlertHora ?: ""
-        }
-    }
 
-    // Vigilante Global en tiempo real (Foreground Watcher) para interceptar alertas del grupo activo
-    DisposableEffect(GroupSession.selectedGroupId) {
-        val currentGroup = GroupSession.selectedGroupId
-        if (currentGroup.isNotEmpty()) {
-            val listener = alertViewModel.listenForIncomingAlerts(grupoId = currentGroup) { id, emisor, hora ->
-                // Evitar duplicados comprobando que no sea la misma alerta ya manejada
-                if (id != lastHandledAlertId) {
-                    lastHandledAlertId = id
-                    // Solo saltar a AlertScreen si está en pantallas principales de navegación
-                    if (currentScreen in listOf(Screen.Home, Screen.History, Screen.Group, Screen.Config)) {
-                        previousScreen = currentScreen
-                        activeAlertaId = id
-                        activeEmisor = emisor
-                        activeHora = hora
-                        currentScreen = Screen.Alert
+            val currentUid = FirebaseAuth.getInstance().currentUser?.uid ?: ""
+            val grupoId = GroupSession.selectedGroupId
+
+            if (currentUid.isNotEmpty() && grupoId.isNotEmpty()) {
+                // Leer el nombre real del usuario desde Firestore
+                FirebaseFirestore.getInstance()
+                    .collection("usuarios").document(currentUid).get()
+                    .addOnSuccessListener { doc ->
+                        val nombre = doc.getString("nombre")
+                            ?: doc.getString("nombreCompleto")
+                            ?: "Alerta Arduino"
+                        alertViewModel.crearAlertaDesdeArduino(
+                            grupoId = grupoId,
+                            emisorUid = currentUid,
+                            emisorNombre = nombre
+                        )
                     }
-                }
+                    .addOnFailureListener {
+                        // Si falla leer el nombre, igual guardamos la alerta con un genérico
+                        alertViewModel.crearAlertaDesdeArduino(
+                            grupoId = grupoId,
+                            emisorUid = currentUid,
+                            emisorNombre = "Alerta Arduino"
+                        )
+                    }
             }
-            onDispose {
-                listener?.remove()
-            }
-        } else {
-            onDispose {}
         }
     }
 
     Scaffold(
         bottomBar = {
-            // Mostrar menú solo en pantallas principales
             if (currentScreen in listOf(Screen.Home, Screen.History, Screen.Group, Screen.Config)) {
-                BottomNavBar(
-                    currentScreen = currentScreen,
-                    onNavigate = { currentScreen = it },
-                    onLogoutClick = { showLogoutDialog = true }
-                )
+                BottomNavBar(currentScreen) { currentScreen = it }
             }
         }
     ) { paddingValues ->
-        Box(
-            modifier = Modifier
-                .padding(paddingValues)
-                .fillMaxSize()
-                .background(BgLight)
-        ) {
+        Box(modifier = Modifier.padding(paddingValues).fillMaxSize().background(BgLight)) {
             when (currentScreen) {
                 Screen.Login -> LoginScreen(
                     onLoginSuccess = { currentScreen = Screen.Home },
@@ -120,67 +110,44 @@ fun AppNavigation(
                 )
                 Screen.Register -> RegisterScreen(
                     onBack = { currentScreen = Screen.Login },
-                    onSave = { currentScreen = Screen.Login }
+                    onSave = { currentScreen = Screen.Create }
                 )
                 Screen.Recover -> RecoverScreen(onBack = { currentScreen = Screen.Login })
-                Screen.Home -> HomeScreen()
+
+                Screen.Home -> HomeScreen(
+                    bleManager = bleManager,
+                    estadoBle = estadoBle,
+                    onAlertTriggered = { currentScreen = Screen.Alert },
+                    onPedirPermisos = onPedirPermisos
+                )
+
                 Screen.Alert -> AlertScreen(
-                    alertaId = activeAlertaId,
-                    emisorNombre = activeEmisor,
-                    hora = activeHora,
-                    onClose = {
-                        // El receptor cierra la pantalla de alerta y regresa a su pantalla anterior
-                        currentScreen = if (previousScreen != Screen.Alert) previousScreen else Screen.Home
+                    bleManager = bleManager,
+                    onConfirm = {
+                        bleManager.apagarAlarma()
+                        currentScreen = Screen.Home
                     }
                 )
+
                 Screen.History -> HistoryScreen()
+
                 Screen.Group -> GroupScreen(onCreateGroupClick = { currentScreen = Screen.Create })
-                Screen.Config -> ConfigScreen()
+
+                Screen.Config -> ConfigScreen(
+                    bleManager = bleManager,
+                    estadoBle = estadoBle,
+                    onPedirPermisos = onPedirPermisos
+                )
+
                 Screen.Create -> CreateGroupScreen(onBack = { currentScreen = Screen.Group })
             }
         }
-    }
-
-    // Diálogo de confirmación de cierre de sesión
-    if (showLogoutDialog) {
-        AlertDialog(
-            onDismissRequest = { showLogoutDialog = false },
-            title = { Text("Cerrar sesión", fontWeight = FontWeight.Bold) },
-            text = { Text("¿Estás seguro que deseas salir de tu cuenta?") },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showLogoutDialog = false
-                        runCatching {
-                            FirebaseAuth.getInstance().signOut()
-                        }
-                        runCatching {
-                            SecurePreferencesManager(context).clear()
-                        }
-                        currentScreen = Screen.Login
-                    }
-                ) {
-                    Text("Confirmar", color = PanicRed, fontWeight = FontWeight.Bold)
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { showLogoutDialog = false }
-                ) {
-                    Text("Cancelar", color = TextGray)
-                }
-            }
-        )
     }
 }
 
 // ---- BARRA DE NAVEGACIÓN INFERIOR ----
 @Composable
-fun BottomNavBar(
-    currentScreen: Screen,
-    onNavigate: (Screen) -> Unit,
-    onLogoutClick: () -> Unit
-) {
+fun BottomNavBar(currentScreen: Screen, onNavigate: (Screen) -> Unit) {
     NavigationBar(containerColor = Color(0xFFF1EAE6)) {
         NavigationBarItem(
             icon = { Icon(Icons.Default.Home, contentDescription = "Inicio") },
@@ -210,12 +177,11 @@ fun BottomNavBar(
             onClick = { onNavigate(Screen.Config) },
             colors = NavigationBarItemDefaults.colors(selectedIconColor = PanicRed, selectedTextColor = PanicRed)
         )
-        // BOTÓN PARA CERRAR SESIÓN
         NavigationBarItem(
             icon = { Icon(Icons.Default.ExitToApp, contentDescription = "Salir") },
             label = { Text("Salir", fontSize = 10.sp) },
             selected = false,
-            onClick = { onLogoutClick() },
+            onClick = { onNavigate(Screen.Login) },
             colors = NavigationBarItemDefaults.colors(
                 unselectedIconColor = TextGray,
                 unselectedTextColor = TextGray

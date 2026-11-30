@@ -3,147 +3,88 @@ package com.example.proyectoalerta.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.ListenerRegistration
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
-/**
- * ViewModel encargado del envío, monitoreo y confirmación de alertas en Firestore.
- *
- * Flujo Emisor (Activador):
- * Al presionar el botón de pánico durante 1s, se crea un documento en la colección 'alertas'.
- *
- * Flujo Receptor (Monitoreo):
- * Escucha alertas en tiempo real, extrae emisor, hora e ID del documento, y permite
- * confirmar la recepción actualizando el documento en Firestore.
- */
-class AlertViewModel(
-    private val firestore: FirebaseFirestore? = runCatching { FirebaseFirestore.getInstance() }.getOrNull(),
-    private val auth: FirebaseAuth? = runCatching { FirebaseAuth.getInstance() }.getOrNull(),
-) : ViewModel() {
+class AlertViewModel : ViewModel() {
 
-    fun sendPanicAlert(
-        emisorNombreDefault: String = "Ana Rivera",
-        grupoId: String = "RIV-8K2M",
-        onSuccess: () -> Unit,
-        onError: (String) -> Unit,
+    private val db = FirebaseFirestore.getInstance()
+
+    /**
+     * Crea una nueva alerta en Firestore cuando el Arduino envía 0x01 por BLE.
+     * Se marca como "pendiente" y queda asociada al grupo seleccionado.
+     */
+    fun crearAlertaDesdeArduino(
+        grupoId: String,
+        emisorUid: String,
+        emisorNombre: String,
+        onSuccess: () -> Unit = {},
+        onError: (String) -> Unit = {}
     ) {
-        val db = firestore ?: runCatching { FirebaseFirestore.getInstance() }.getOrNull()
-        if (db == null) {
-            onError("Firebase Firestore no está inicializado. Verifica el archivo google-services.json.")
+        if (grupoId.isEmpty()) {
+            onError("No hay grupo seleccionado")
+            return
+        }
+        if (emisorUid.isEmpty()) {
+            onError("Usuario no autenticado")
             return
         }
 
-        val currentUser = auth?.currentUser ?: runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull()
-        val emisorUid = currentUser?.uid ?: "uid_default_ana"
-        val nombre = currentUser?.displayName?.takeIf { it.isNotBlank() } ?: emisorNombreDefault
-
-        val alertData = hashMapOf(
+        val alertaData = mapOf(
+            "grupoId" to grupoId,
             "emisorUid" to emisorUid,
-            "emisorNombre" to nombre,
+            "emisorNombre" to emisorNombre,
             "timestamp" to Timestamp.now(),
             "estado" to "pendiente",
-            "grupoId" to grupoId,
-            "confirmaciones" to emptyList<Map<String, Any>>(),
+            "origen" to "arduino"
         )
 
-        db.collection("alertas")
-            .add(alertData)
-            .addOnSuccessListener {
-                onSuccess()
-            }
-            .addOnFailureListener { exception ->
-                onError(exception.localizedMessage ?: "Error al enviar la alerta a Firestore")
+        db.collection("alertas").add(alertaData)
+            .addOnSuccessListener { onSuccess() }
+            .addOnFailureListener { e ->
+                onError(e.localizedMessage ?: "Error al guardar la alerta")
             }
     }
 
     /**
-     * Confirma la recepción de una alerta actualizando el documento en Firestore.
-     * Cambia el estado a "confirmada" y agrega el UID del receptor y la hora de confirmación
-     * tanto en campos dedicados como en el array de confirmaciones.
+     * Confirma una alerta existente (marca como confirmada).
      */
     fun confirmAlert(
         alertaId: String,
         onSuccess: () -> Unit,
-        onError: (String) -> Unit,
+        onError: (String) -> Unit
     ) {
-        val db = firestore ?: runCatching { FirebaseFirestore.getInstance() }.getOrNull()
-        if (db == null) {
-            onError("Firebase Firestore no está inicializado.")
+        val currentUser = FirebaseAuth.getInstance().currentUser
+        if (currentUser == null) {
+            onError("Usuario no autenticado")
             return
         }
 
-        val currentUser = auth?.currentUser ?: runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull()
-        val currentUid = currentUser?.uid ?: "uid_receptor_default"
-        val receptorNombre = currentUser?.displayName?.takeIf { it.isNotBlank() } ?: "Receptor familiar"
-        val now = Timestamp.now()
+        val alertaRef = db.collection("alertas").document(alertaId)
 
-        val confirmacionItem = mapOf(
-            "receptorUid" to currentUid,
-            "receptorNombre" to receptorNombre,
-            "horaConfirmacion" to now,
-        )
-
-        val updateData = hashMapOf<String, Any>(
+        // Actualizamos estado, quién confirmó y hora
+        val updates = mapOf(
             "estado" to "confirmada",
-            "confirmadoPor" to currentUid,
-            "horaConfirmacion" to now,
-            "confirmaciones" to FieldValue.arrayUnion(confirmacionItem),
+            "confirmadoPor" to currentUser.uid,
+            "horaConfirmacion" to Timestamp.now()
         )
 
-        if (alertaId.isBlank()) {
-            // Si no hay ID registrado (modo simulado o prueba local)
-            onSuccess()
-            return
-        }
-
-        db.collection("alertas").document(alertaId)
-            .update(updateData)
+        alertaRef.update(updates)
             .addOnSuccessListener {
-                onSuccess()
-            }
-            .addOnFailureListener { exception ->
-                onError(exception.localizedMessage ?: "Error al confirmar la recepción en Firestore")
-            }
-    }
-
-    /**
-     * Escucha en tiempo real las alertas pendientes del grupo familiar emitidas por otros usuarios.
-     * Devuelve el ID del documento, el nombre del emisor y la hora formateada.
-     */
-    fun listenForIncomingAlerts(
-        grupoId: String = "RIV-8K2M",
-        onAlertReceived: (alertaId: String, emisorNombre: String, hora: String) -> Unit,
-    ): ListenerRegistration? {
-        val db = firestore ?: runCatching { FirebaseFirestore.getInstance() }.getOrNull() ?: return null
-        val currentUid = auth?.currentUser?.uid
-
-        return db.collection("alertas")
-            .whereEqualTo("grupoId", grupoId)
-            .whereEqualTo("estado", "pendiente")
-            .addSnapshotListener { snapshots, error ->
-                if (error != null || snapshots == null) return@addSnapshotListener
-                for (change in snapshots.documentChanges) {
-                    if (change.type == DocumentChange.Type.ADDED) {
-                        val doc = change.document
-                        val emisorUid = doc.getString("emisorUid")
-
-                        // Solo activar si proviene de otro dispositivo
-                        if (emisorUid != null && emisorUid != currentUid) {
-                            val id = doc.id
-                            val emisorNombre = doc.getString("emisorNombre") ?: "Alguien de tu familia"
-                            val timestamp = doc.getTimestamp("timestamp")
-                            val sdf = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
-                            val hora = timestamp?.toDate()?.let { sdf.format(it) } ?: sdf.format(Date())
-
-                            onAlertReceived(id, emisorNombre, hora)
-                        }
+                // Añadimos también al array de confirmaciones (opcional, para historial)
+                val confirmacion = mapOf(
+                    "uid" to currentUser.uid,
+                    "timestamp" to Timestamp.now()
+                )
+                alertaRef.update("confirmaciones", FieldValue.arrayUnion(confirmacion))
+                    .addOnSuccessListener { onSuccess() }
+                    .addOnFailureListener { e ->
+                        // No es crítico si falla el array; ya quedó el estado principal
+                        onSuccess()
                     }
-                }
+            }
+            .addOnFailureListener { e ->
+                onError(e.localizedMessage ?: "Error al confirmar la alerta")
             }
     }
 }
