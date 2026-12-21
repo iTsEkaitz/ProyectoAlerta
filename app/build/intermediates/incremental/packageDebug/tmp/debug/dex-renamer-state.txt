@@ -1,4 +1,4 @@
-#Mon Nov 30 13:29:12 GMT-03:00 2026
+#Mon Dec 21 13:07:19 GMT-03:00 2026
 base.0=C\:\\Users\\Lenovo\\Desktop\\ProyectoAlerta\\ProyectoAlerta\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=C\:\\Users\\Lenovo\\Desktop\\ProyectoAlerta\\ProyectoAlerta\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
 base.10=C\:\\Users\\Lenovo\\Desktop\\ProyectoAlerta\\ProyectoAlerta\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes3.dex

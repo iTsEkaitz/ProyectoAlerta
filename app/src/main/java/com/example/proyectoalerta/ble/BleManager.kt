@@ -17,8 +17,17 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.UUID
 
 data class DispositivoBle(
@@ -40,21 +49,38 @@ class BleManager(private val context: Context) {
         const val CABECERA: Byte = 0xA5.toByte()
         const val TIPO_BOTON: Byte = 0x01
         const val TIPO_COMANDO_APP: Byte = 0x02
+
+        // ---- Reconexión automática (3.1.1.3) ----
+        const val MAX_INTENTOS = 5
+        const val BASE_DELAY_MS = 2000L           // 2000 ms × n → 2s, 4s, 6s, 8s, 10s
+        const val TIMEOUT_CONEXION_MS = 15000L
+
+        private const val PREFS_BLE = "ble_prefs"
+        private const val KEY_LAST_ADDRESS = "last_ble_device"
     }
+
+    private val prefs = context.getSharedPreferences(PREFS_BLE, Context.MODE_PRIVATE)
 
     private var bluetoothGatt: BluetoothGatt? = null
     private var scanner: BluetoothLeScanner? = null
+    // FIX: guardamos el callback real para poder detener el escaneo correctamente
+    private var scanCallback: ScanCallback? = null
     private var conectando: Boolean = false
+
+    // ---- Estado de reconexión ----
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var reintentoJob: Job? = null
+    @Volatile private var reintentandoActivo: Boolean = false
+    @Volatile private var desconexionIntencionada: Boolean = false
+    private var conexionDeferred: CompletableDeferred<Boolean>? = null
+    @Volatile private var ultimaDireccion: String? = null
 
     private val _estado = MutableStateFlow<EstadoBle>(EstadoBle.Desconectado)
     val estado: StateFlow<EstadoBle> = _estado
 
-    // Mantenemos alertaRecibida para compatibilidad con código existente
     private val _alertaRecibida = MutableStateFlow(false)
     val alertaRecibida: StateFlow<Boolean> = _alertaRecibida
 
-    // NUEVO: contador de alertas. Cada nueva pulsación incrementa el valor.
-    // AppNavigation observa este contador y guarda en Firestore cada vez que cambia.
     private val _contadorAlertas = MutableStateFlow(0)
     val contadorAlertas: StateFlow<Int> = _contadorAlertas
 
@@ -64,7 +90,10 @@ class BleManager(private val context: Context) {
     private val _dispositivoConectado = MutableStateFlow<String?>(null)
     val dispositivoConectado: StateFlow<String?> = _dispositivoConectado
 
-    // ----- Comprobar si el Bluetooth del teléfono está encendido -----
+    init {
+        ultimaDireccion = prefs.getString(KEY_LAST_ADDRESS, null)
+    }
+
     @SuppressLint("MissingPermission")
     fun bluetoothEncendido(): Boolean {
         val adapter = (context.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager).adapter
@@ -84,6 +113,11 @@ class BleManager(private val context: Context) {
             return
         }
         if (_estado.value is EstadoBle.Conectado) return
+        // Si ya estamos escaneando, no lanzamos un segundo escaneo
+        if (_estado.value is EstadoBle.Escaneando) return
+
+        // FIX: si había una reconexión automática en curso, la cancelamos para poder escanear
+        cancelarReconexion()
 
         scanner = adapter.bluetoothLeScanner ?: return
         _estado.value = EstadoBle.Escaneando
@@ -93,7 +127,7 @@ class BleManager(private val context: Context) {
             .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
             .build()
 
-        scanner?.startScan(null, settings, object : ScanCallback() {
+        val callback = object : ScanCallback() {
             @SuppressLint("MissingPermission")
             override fun onScanResult(callbackType: Int, result: ScanResult) {
                 val nombre = result.device.name
@@ -117,14 +151,21 @@ class BleManager(private val context: Context) {
                     _dispositivos.value = actuales.sortedByDescending { it.rssi }
                 }
             }
-        })
+        }
+        scanCallback = callback
+        scanner?.startScan(null, settings, callback)
     }
 
     @SuppressLint("MissingPermission")
     fun detenerEscaneo() {
+        // FIX: pasamos el MISMO callback que usamos en startScan
         try {
-            scanner?.stopScan(object : ScanCallback() {})
+            val cb = scanCallback
+            if (cb != null) {
+                scanner?.stopScan(cb)
+            }
         } catch (_: Exception) { }
+        scanCallback = null
         scanner = null
         if (_estado.value is EstadoBle.Escaneando) {
             _estado.value = EstadoBle.Desconectado
@@ -134,12 +175,116 @@ class BleManager(private val context: Context) {
     // ----- Conectar al dispositivo elegido por el usuario -----
     @SuppressLint("MissingPermission")
     fun conectarA(dispositivo: DispositivoBle) {
+        cancelarReconexion()
         if (conectando) return
         conectando = true
+        desconexionIntencionada = false
         detenerEscaneo()
+
+        ultimaDireccion = dispositivo.direccion
+        prefs.edit().putString(KEY_LAST_ADDRESS, dispositivo.direccion).apply()
+
         _estado.value = EstadoBle.Conectando
         _dispositivoConectado.value = dispositivo.nombre
+        try { bluetoothGatt?.close() } catch (_: Exception) { }
         bluetoothGatt = dispositivo.device.connectGatt(context, false, gattCallback)
+    }
+
+    // ----- Reconexión automática (criterio 3.1.1.3) -----
+    @SuppressLint("MissingPermission")
+    private fun iniciarReconexionAutomatica() {
+        if (reintentandoActivo) return
+        val direccion = ultimaDireccion ?: return
+
+        reintentandoActivo = true
+        reintentoJob?.cancel()
+        reintentoJob = scope.launch {
+            val adapter = (context.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager).adapter
+            if (adapter == null || !adapter.isEnabled) {
+                _estado.value = EstadoBle.Fallo("Bluetooth apagado. Enciéndelo y pulsa Reintentar.")
+                reintentandoActivo = false
+                return@launch
+            }
+            val device = adapter.getRemoteDevice(direccion)
+
+            for (intento in 1..MAX_INTENTOS) {
+                val esperaMs = BASE_DELAY_MS * intento      // 2000×1, 2000×2, ...
+                _estado.value = EstadoBle.Reintentando(intento, MAX_INTENTOS, esperaMs)
+                delay(esperaMs)
+
+                val exito = intentarConectarUnaVez(device)
+                if (exito) {
+                    reintentandoActivo = false
+                    return@launch
+                }
+            }
+
+            _estado.value = EstadoBle.Fallo(
+                "No se pudo reconectar tras $MAX_INTENTOS intentos. " +
+                        "Verifica que el Arduino esté encendido y cerca, y pulsa Reintentar."
+            )
+            _dispositivoConectado.value = null
+            reintentandoActivo = false
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private suspend fun intentarConectarUnaVez(device: BluetoothDevice): Boolean {
+        try { bluetoothGatt?.close() } catch (_: Exception) { }
+        bluetoothGatt = null
+
+        val deferred = CompletableDeferred<Boolean>()
+        conexionDeferred = deferred
+        try {
+            val gatt = device.connectGatt(context, false, gattCallback) ?: return false
+            bluetoothGatt = gatt
+
+            val result = withTimeoutOrNull(TIMEOUT_CONEXION_MS) { deferred.await() }
+            if (result == null) {
+                try {
+                    bluetoothGatt?.disconnect()
+                    bluetoothGatt?.close()
+                } catch (_: Exception) { }
+                bluetoothGatt = null
+                return false
+            }
+            return result
+        } catch (e: CancellationException) {
+            try {
+                bluetoothGatt?.disconnect()
+                bluetoothGatt?.close()
+            } catch (_: Exception) { }
+            bluetoothGatt = null
+            throw e
+        } catch (_: Exception) {
+            try {
+                bluetoothGatt?.disconnect()
+                bluetoothGatt?.close()
+            } catch (_: Exception) { }
+            bluetoothGatt = null
+            return false
+        } finally {
+            if (conexionDeferred === deferred) conexionDeferred = null
+        }
+    }
+
+    /** Botón manual "Reintentar conexión" (criterio 3.1.1.3) */
+    fun reintentarConexion() {
+        if (ultimaDireccion == null) return
+        cancelarReconexion()
+        desconexionIntencionada = false
+        iniciarReconexionAutomatica()
+    }
+
+    /** True si hay un dispositivo guardado para reconectar sin escanear */
+    fun tieneUltimoDispositivo(): Boolean = ultimaDireccion != null
+
+    private fun cancelarReconexion() {
+        reintentoJob?.cancel()
+        reintentoJob = null
+        reintentandoActivo = false
+        conexionDeferred?.complete(false)
+        conexionDeferred = null
     }
 
     private val gattCallback = object : BluetoothGattCallback() {
@@ -147,13 +292,35 @@ class BleManager(private val context: Context) {
         override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
             conectando = false
             if (newState == BluetoothProfile.STATE_CONNECTED) {
-                _estado.value = EstadoBle.Conectado
-                gatt.discoverServices()
+                if (bluetoothGatt === gatt) {
+                    _estado.value = EstadoBle.Conectado
+                    gatt.discoverServices()
+                    // Confirmamos el intento de reconexión en curso (si lo hay)
+                    conexionDeferred?.complete(true)
+                    conexionDeferred = null
+                }
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
-                _estado.value = EstadoBle.Desconectado
-                _dispositivoConectado.value = null
-                gatt.close()
+                try { gatt.close() } catch (_: Exception) { }
+                val eraActual = bluetoothGatt === gatt
+                if (!eraActual) return
+
                 bluetoothGatt = null
+                conexionDeferred?.complete(false)
+                conexionDeferred = null
+
+                if (desconexionIntencionada) {
+                    _estado.value = EstadoBle.Desconectado
+                    _dispositivoConectado.value = null
+                    desconexionIntencionada = false
+                } else if (reintentandoActivo) {
+                    // Estamos en pleno reintento: no tocamos estado ni lanzamos nada
+                } else if (ultimaDireccion != null) {
+                    _estado.value = EstadoBle.Desconectado
+                    iniciarReconexionAutomatica()
+                } else {
+                    _estado.value = EstadoBle.Desconectado
+                    _dispositivoConectado.value = null
+                }
             }
         }
 
@@ -163,6 +330,11 @@ class BleManager(private val context: Context) {
             val servicio = gatt.getService(SERVICIO_UUID) ?: return
             val entrada = servicio.getCharacteristic(ENTRADA_UUID) ?: return
 
+            if (!gatt.readCharacteristic(entrada)) { gatt.disconnect() }
+        }
+
+        @SuppressLint("MissingPermission")
+        private fun suscribir(gatt: BluetoothGatt, entrada: BluetoothGattCharacteristic) {
             gatt.setCharacteristicNotification(entrada, true)
             val descriptor = entrada.getDescriptor(CCCD_UUID) ?: return
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -172,6 +344,40 @@ class BleManager(private val context: Context) {
                 descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
                 @Suppress("DEPRECATION")
                 gatt.writeDescriptor(descriptor)
+            }
+        }
+
+        @SuppressLint("MissingPermission")
+        override fun onCharacteristicRead(
+            gatt: BluetoothGatt,
+            characteristic: BluetoothGattCharacteristic,
+            value: ByteArray,
+            status: Int
+        ) {
+            if (characteristic.uuid != ENTRADA_UUID) return
+            if (status == BluetoothGatt.GATT_SUCCESS) suscribir(gatt, characteristic)
+            else gatt.disconnect()
+        }
+
+        @SuppressLint("MissingPermission")
+        @Deprecated("API < 33")
+        override fun onCharacteristicRead(
+            gatt: BluetoothGatt,
+            characteristic: BluetoothGattCharacteristic,
+            status: Int
+        ) {
+            if (characteristic.uuid != ENTRADA_UUID) return
+            if (status == BluetoothGatt.GATT_SUCCESS) suscribir(gatt, characteristic)
+            else gatt.disconnect()
+        }
+
+        @SuppressLint("MissingPermission")
+        override fun onDescriptorWrite(gatt: BluetoothGatt, descriptor: BluetoothGattDescriptor, status: Int) {
+            if (descriptor.uuid != CCCD_UUID) return
+            if (status == BluetoothGatt.GATT_SUCCESS) {
+                _estado.value = EstadoBle.Conectado
+            } else {
+                gatt.disconnect()
             }
         }
 
@@ -194,7 +400,7 @@ class BleManager(private val context: Context) {
     }
 
     private fun procesarTrama(datos: ByteArray) {
-        if (datos.size < 4) return
+        if (datos.size != 4) return
         if (datos[0] != CABECERA) return
         val tipo = datos[1]
         val valor = datos[2]
@@ -203,7 +409,6 @@ class BleManager(private val context: Context) {
 
         if (tipo == TIPO_BOTON) {
             if (valor == 0x01.toByte()) {
-                // Nueva alerta: incrementamos contador e informamos
                 _alertaRecibida.value = true
                 _contadorAlertas.value = _contadorAlertas.value + 1
             } else if (valor == 0x00.toByte()) {
@@ -214,6 +419,8 @@ class BleManager(private val context: Context) {
 
     @SuppressLint("MissingPermission")
     fun enviarComando(valor: Byte): Boolean {
+        if (_estado.value !is EstadoBle.Conectado) return false
+        if (valor != 0x00.toByte() && valor != 0x03.toByte()) return false
         val gatt = bluetoothGatt ?: return false
         val servicio = gatt.getService(SERVICIO_UUID) ?: return false
         val cmd = servicio.getCharacteristic(CMD_UUID) ?: return false
@@ -226,14 +433,13 @@ class BleManager(private val context: Context) {
         )
 
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            gatt.writeCharacteristic(cmd, trama, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT) == BluetoothGatt.GATT_SUCCESS
+            gatt.writeCharacteristic(
+                cmd, trama, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
+            ) == BluetoothGatt.GATT_SUCCESS
         } else {
-            @Suppress("DEPRECATION")
-            cmd.value = trama
-            @Suppress("DEPRECATION")
-            cmd.writeType = BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
-            @Suppress("DEPRECATION")
-            gatt.writeCharacteristic(cmd)
+            @Suppress("DEPRECATION") cmd.value = trama
+            @Suppress("DEPRECATION") cmd.writeType = BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
+            @Suppress("DEPRECATION") gatt.writeCharacteristic(cmd)
         }
     }
 
@@ -242,6 +448,8 @@ class BleManager(private val context: Context) {
 
     @SuppressLint("MissingPermission")
     fun desconectar() {
+        cancelarReconexion()
+        desconexionIntencionada = true
         try {
             bluetoothGatt?.disconnect()
             bluetoothGatt?.close()
@@ -270,4 +478,7 @@ sealed class EstadoBle {
     object Conectado : EstadoBle()
     object SinPermisos : EstadoBle()
     object BluetoothApagado : EstadoBle()
+    // ---- Nuevos estados (3.1.1.3 / 3.1.4.13) ----
+    data class Reintentando(val intento: Int, val max: Int, val esperaMs: Long) : EstadoBle()
+    data class Fallo(val mensaje: String) : EstadoBle()
 }

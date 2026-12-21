@@ -56,7 +56,6 @@ fun HomeScreen(
     var groupName by remember { mutableStateOf(GroupSession.selectedGroupName.ifEmpty { "Mi Grupo" }) }
     var memberCount by remember { mutableStateOf(0) }
 
-    // Cargar nombre del usuario desde Firestore o Auth
     LaunchedEffect(currentUid) {
         if (currentUid.isNotEmpty()) {
             db.collection("usuarios").document(currentUid).get()
@@ -74,7 +73,6 @@ fun HomeScreen(
         }
     }
 
-    // Cargar información del grupo seleccionado y número de miembros
     LaunchedEffect(GroupSession.selectedGroupId) {
         val gId = GroupSession.selectedGroupId
         if (gId.isNotEmpty()) {
@@ -112,6 +110,16 @@ fun HomeScreen(
             is EstadoBle.Conectando -> Triple("Conectando...", "Estableciendo enlace BLE", TextGray)
             is EstadoBle.BluetoothApagado -> Triple("Bluetooth apagado", "Actívalo en los ajustes del teléfono", PanicRed)
             is EstadoBle.SinPermisos -> Triple("Permisos Bluetooth requeridos", "Toca para concederlos", PanicRed)
+            is EstadoBle.Reintentando -> Triple(
+                "Conexión perdida · Reintentando ${estadoBle.intento}/${estadoBle.max}",
+                "Esperando ${estadoBle.esperaMs / 1000}s. El Arduino conserva los eventos y su LED local sigue avisando.",
+                PanicRed
+            )
+            is EstadoBle.Fallo -> Triple(
+                "No se pudo reconectar",
+                estadoBle.mensaje,
+                PanicRed
+            )
             else -> Triple("Arduino Casa · Desconectado", "Ve a Config para buscar el Arduino", TextGray)
         }
 
@@ -132,6 +140,18 @@ fun HomeScreen(
             if (estadoBle is EstadoBle.SinPermisos) {
                 TextButton(onClick = onPedirPermisos) {
                     Text("Permitir", color = PanicRed, fontWeight = FontWeight.Bold)
+                }
+            }
+            // Botón manual de reintento (3.1.1.3)
+            if (estadoBle is EstadoBle.Reintentando || estadoBle is EstadoBle.Fallo) {
+                TextButton(onClick = { bleManager.reintentarConexion() }) {
+                    Text("Reintentar", color = PanicRed, fontWeight = FontWeight.Bold)
+                }
+            }
+            // Si está desconectado y hay último dispositivo guardado, ofrecemos reconectar
+            if (estadoBle is EstadoBle.Desconectado && bleManager.tieneUltimoDispositivo()) {
+                TextButton(onClick = { bleManager.reintentarConexion() }) {
+                    Text("Reconectar", color = PanicRed, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -185,6 +205,20 @@ fun HomeScreen(
         }
 
         Spacer(modifier = Modifier.weight(1f))
+
+        // Aviso de contingencia (3.1.4.13)
+        if (estadoBle is EstadoBle.Fallo) {
+            Text(
+                "⚠ El Arduino sigue funcionando y guarda los eventos localmente. " +
+                        "Su LED parpadea mientras no hay enlace. Verifica que esté encendido y cerca, " +
+                        "y pulsa Reintentar. Al reconectar se reenvían los eventos pendientes.",
+                textAlign = TextAlign.Center,
+                color = PanicRed,
+                fontSize = 11.sp,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+        }
+
         Text(
             "Al activarlo, avisaremos a todos los miembros de tu grupo ($groupName).",
             textAlign = TextAlign.Center,

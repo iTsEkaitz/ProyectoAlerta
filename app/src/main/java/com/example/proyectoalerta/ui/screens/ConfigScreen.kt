@@ -92,6 +92,9 @@ fun ConfigScreen(bleManager: BleManager, estadoBle: EstadoBle, onPedirPermisos: 
             is EstadoBle.Escaneando -> "Buscando dispositivos..." to TextGray
             is EstadoBle.SinPermisos -> "Permisos Bluetooth requeridos" to PanicRed
             is EstadoBle.BluetoothApagado -> "Bluetooth apagado" to PanicRed
+            is EstadoBle.Reintentando ->
+                "Reintentando ${estadoBle.intento}/${estadoBle.max} (espera ${estadoBle.esperaMs / 1000}s)" to PanicRed
+            is EstadoBle.Fallo -> estadoBle.mensaje to PanicRed
             else -> "Desconectado" to TextGray
         }
 
@@ -114,7 +117,66 @@ fun ConfigScreen(bleManager: BleManager, estadoBle: EstadoBle, onPedirPermisos: 
             }
         }
 
+        // --- Aviso de contingencia (3.1.4.13) ---
+        if (estadoBle is EstadoBle.Reintentando || estadoBle is EstadoBle.Fallo) {
+            Spacer(modifier = Modifier.height(12.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color(0xFFFFE3E4))
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        "El Arduino conserva los eventos",
+                        fontWeight = FontWeight.Bold,
+                        color = PanicRed,
+                        fontSize = 12.sp
+                    )
+                    Text(
+                        "Su LED local parpadea indicando que sigue activo pero sin enlace. " +
+                                "Cuando se recupere la conexión, reenviará los eventos pendientes. " +
+                                "Verifica alimentación y distancia, luego pulsa Reintentar.",
+                        color = PanicRed,
+                        fontSize = 10.sp
+                    )
+                }
+            }
+        }
+
         Spacer(modifier = Modifier.height(16.dp))
+
+        // --- Botón manual de reintento (3.1.1.3) ---
+        if (estadoBle is EstadoBle.Reintentando || estadoBle is EstadoBle.Fallo) {
+            Button(
+                onClick = { bleManager.reintentarConexion() },
+                modifier = Modifier.fillMaxWidth().height(50.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = PanicRed),
+                shape = RoundedCornerShape(50)
+            ) {
+                Icon(Icons.Default.Refresh, contentDescription = null, tint = Color.White)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Reintentar conexión", fontWeight = FontWeight.Bold, color = Color.White)
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+        }
+
+        // --- Botón reconectar al último dispositivo guardado ---
+        if (estadoBle is EstadoBle.Desconectado && bleManager.tieneUltimoDispositivo()) {
+            Button(
+                onClick = { bleManager.reintentarConexion() },
+                modifier = Modifier.fillMaxWidth().height(50.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = PanicRed),
+                shape = RoundedCornerShape(50)
+            ) {
+                Icon(Icons.Default.Refresh, contentDescription = null, tint = Color.White)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Reconectar al último dispositivo", fontWeight = FontWeight.Bold, color = Color.White)
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+        }
 
         // --- Botones de acción ---
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -128,6 +190,7 @@ fun ConfigScreen(bleManager: BleManager, estadoBle: EstadoBle, onPedirPermisos: 
             } else {
                 Button(
                     onClick = { bleManager.iniciarEscaneo() },
+                    // Solo deshabilitado mientras escanea de verdad
                     enabled = estadoBle !is EstadoBle.Escaneando,
                     modifier = Modifier.weight(1f).height(50.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = PanicRed),
@@ -171,6 +234,8 @@ fun ConfigScreen(bleManager: BleManager, estadoBle: EstadoBle, onPedirPermisos: 
                         is EstadoBle.Escaneando -> "Buscando dispositivos BLE..."
                         is EstadoBle.SinPermisos -> "Concede permisos para buscar"
                         is EstadoBle.BluetoothApagado -> "Activa el Bluetooth para buscar"
+                        is EstadoBle.Reintentando -> "Reintentando conexión con el último dispositivo..."
+                        is EstadoBle.Fallo -> "No se pudo reconectar. Pulsa Reintentar o busca de nuevo."
                         else -> "Toca \"Buscar dispositivos\" para comenzar"
                     },
                     color = TextGray,
