@@ -50,9 +50,9 @@ class BleManager(private val context: Context) {
         const val TIPO_BOTON: Byte = 0x01
         const val TIPO_COMANDO_APP: Byte = 0x02
 
-        // ---- Reconexión automática (3.1.1.3) ----
+        // ---- Reconexión automática  ----
         const val MAX_INTENTOS = 5
-        const val BASE_DELAY_MS = 2000L           // 2000 ms × n → 2s, 4s, 6s, 8s, 10s
+        const val BASE_DELAY_MS = 2000L
         const val TIMEOUT_CONEXION_MS = 15000L
 
         private const val PREFS_BLE = "ble_prefs"
@@ -63,7 +63,6 @@ class BleManager(private val context: Context) {
 
     private var bluetoothGatt: BluetoothGatt? = null
     private var scanner: BluetoothLeScanner? = null
-    // FIX: guardamos el callback real para poder detener el escaneo correctamente
     private var scanCallback: ScanCallback? = null
     private var conectando: Boolean = false
 
@@ -100,7 +99,7 @@ class BleManager(private val context: Context) {
         return adapter?.isEnabled == true
     }
 
-    // ----- Escaneo: solo llena la lista, NO conecta automáticamente -----
+    // ----- Escaneo -----
     @SuppressLint("MissingPermission")
     fun iniciarEscaneo() {
         if (!tienePermisos()) {
@@ -113,10 +112,8 @@ class BleManager(private val context: Context) {
             return
         }
         if (_estado.value is EstadoBle.Conectado) return
-        // Si ya estamos escaneando, no lanzamos un segundo escaneo
         if (_estado.value is EstadoBle.Escaneando) return
 
-        // FIX: si había una reconexión automática en curso, la cancelamos para poder escanear
         cancelarReconexion()
 
         scanner = adapter.bluetoothLeScanner ?: return
@@ -158,7 +155,6 @@ class BleManager(private val context: Context) {
 
     @SuppressLint("MissingPermission")
     fun detenerEscaneo() {
-        // FIX: pasamos el MISMO callback que usamos en startScan
         try {
             val cb = scanCallback
             if (cb != null) {
@@ -190,7 +186,7 @@ class BleManager(private val context: Context) {
         bluetoothGatt = dispositivo.device.connectGatt(context, false, gattCallback)
     }
 
-    // ----- Reconexión automática (criterio 3.1.1.3) -----
+    // ----- Reconexión automática  -----
     @SuppressLint("MissingPermission")
     private fun iniciarReconexionAutomatica() {
         if (reintentandoActivo) return
@@ -208,7 +204,7 @@ class BleManager(private val context: Context) {
             val device = adapter.getRemoteDevice(direccion)
 
             for (intento in 1..MAX_INTENTOS) {
-                val esperaMs = BASE_DELAY_MS * intento      // 2000×1, 2000×2, ...
+                val esperaMs = BASE_DELAY_MS * intento
                 _estado.value = EstadoBle.Reintentando(intento, MAX_INTENTOS, esperaMs)
                 delay(esperaMs)
 
@@ -268,7 +264,7 @@ class BleManager(private val context: Context) {
         }
     }
 
-    /** Botón manual "Reintentar conexión" (criterio 3.1.1.3) */
+    // Botón manual Reintentar conexión
     fun reintentarConexion() {
         if (ultimaDireccion == null) return
         cancelarReconexion()
@@ -276,7 +272,7 @@ class BleManager(private val context: Context) {
         iniciarReconexionAutomatica()
     }
 
-    /** True si hay un dispositivo guardado para reconectar sin escanear */
+    // True si hay un dispositivo guardado para reconectar sin escanear
     fun tieneUltimoDispositivo(): Boolean = ultimaDireccion != null
 
     private fun cancelarReconexion() {
@@ -478,7 +474,6 @@ sealed class EstadoBle {
     object Conectado : EstadoBle()
     object SinPermisos : EstadoBle()
     object BluetoothApagado : EstadoBle()
-    // ---- Nuevos estados (3.1.1.3 / 3.1.4.13) ----
     data class Reintentando(val intento: Int, val max: Int, val esperaMs: Long) : EstadoBle()
     data class Fallo(val mensaje: String) : EstadoBle()
 }

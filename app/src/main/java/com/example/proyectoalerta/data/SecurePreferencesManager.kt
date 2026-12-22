@@ -6,14 +6,6 @@ import android.util.Log
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKeys
 
-/**
- * Gestor de almacenamiento seguro mediante EncryptedSharedPreferences.
- *
- * Cumplimiento con la norma ISO 27400 y mejores prácticas de seguridad en Android:
- * - Los datos confidenciales (UID del usuario y Token FCM de notificaciones) se cifran
- *   utilizando el esquema AES-256 GCM mediante MasterKeys respaldadas por Android KeyStore.
- * - Incluye manejo seguro de excepciones para evitar crasheos en emuladores o versiones de sistema.
- */
 class SecurePreferencesManager(context: Context) {
 
     private val sharedPreferences: SharedPreferences by lazy {

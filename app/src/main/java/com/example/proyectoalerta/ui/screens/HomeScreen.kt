@@ -142,7 +142,7 @@ fun HomeScreen(
                     Text("Permitir", color = PanicRed, fontWeight = FontWeight.Bold)
                 }
             }
-            // Botón manual de reintento (3.1.1.3)
+            // Botón manual de reintento
             if (estadoBle is EstadoBle.Reintentando || estadoBle is EstadoBle.Fallo) {
                 TextButton(onClick = { bleManager.reintentarConexion() }) {
                     Text("Reintentar", color = PanicRed, fontWeight = FontWeight.Bold)
@@ -206,7 +206,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        // Aviso de contingencia (3.1.4.13)
+        // Aviso de contingencia
         if (estadoBle is EstadoBle.Fallo) {
             Text(
                 "⚠ El Arduino sigue funcionando y guarda los eventos localmente. " +

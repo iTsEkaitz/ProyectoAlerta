@@ -61,7 +61,7 @@ fun GroupScreen(onCreateGroupClick: () -> Unit) {
     var showLeaveDialog by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
 
-    // Cargar grupos del usuario actual (LÓGICA ORIGINAL INTACTA)
+    // Cargar grupos del usuario actual
     LaunchedEffect(currentUid) {
         if (currentUid.isNotEmpty()) {
             db.collection("groups")

@@ -117,7 +117,7 @@ fun ConfigScreen(bleManager: BleManager, estadoBle: EstadoBle, onPedirPermisos: 
             }
         }
 
-        // --- Aviso de contingencia (3.1.4.13) ---
+        // --- Aviso de contingencia ) ---
         if (estadoBle is EstadoBle.Reintentando || estadoBle is EstadoBle.Fallo) {
             Spacer(modifier = Modifier.height(12.dp))
             Row(
@@ -148,7 +148,7 @@ fun ConfigScreen(bleManager: BleManager, estadoBle: EstadoBle, onPedirPermisos: 
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // --- Botón manual de reintento (3.1.1.3) ---
+        // --- Botón manual de reintento  ---
         if (estadoBle is EstadoBle.Reintentando || estadoBle is EstadoBle.Fallo) {
             Button(
                 onClick = { bleManager.reintentarConexion() },
